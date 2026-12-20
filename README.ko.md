@@ -43,7 +43,7 @@ cd toon-lab
 
 - **`full_strip.png`** — 한 화 전체를 담은 세로 이미지
 - **`slice_001.png` 등** — 나누어 저장한 세로 이미지
-- **`read.html`** — 고지 포함 검토본을 만든 경우 브라우저에서 여는 미리보기
+- **`read.html`** — 고지 포함 검토본을 만든 경우 모바일(`390px`)·중간(`600px`)·원본(`800px`) 폭 전환과 분할선 표시를 지원하는 오프라인 브라우저 미리보기
 
 이미지 생성 도구가 없는 경우 아래 오프라인 데모로 식자와 조립을 시험할 수 있습니다. 세부 명령은 [에이전트 이미지 제작 절차](docs/public/AGENT_IMAGE_WORKFLOW.md)에 있습니다. 연결된 운영 문서는 주로 한국어이며, README는 위 세 언어로 제공합니다.
 
@@ -85,7 +85,7 @@ python3 -m venv .venv
 
 폰트 설치 도구는 공식 Pretendard 파일과 OFL 고지를 내려받아 해시를 확인합니다. 데모가 끝나면 `workspace/06_output_webtoon/demo/full_strip.png`를 여세요. 데모는 예제 원고와 합성 컷을 사용합니다.
 
-Python이나 폰트가 인식되지 않으면 가상 환경의 Python으로 `-m src.factory doctor`를 실행해 어느 단계가 빠졌는지 확인하세요. [폰트 설치 안내](docs/public/FONTS.md)와 [문제 해결](docs/public/TROUBLESHOOTING.md)도 볼 수 있습니다.
+Python이나 폰트가 인식되지 않으면 가상 환경의 Python으로 `-m src doctor`(또는 `-m src.factory doctor`)를 실행해 어느 단계가 빠졌는지 확인하세요. 통합 CLI는 `python -m src --help`(`init`, `setup-fonts --check`, `prepare`, `next`, `import`, `build`, `package`, `compress`, `release`)로 사용할 수 있으며, `pip install -e .`로 설치하면 `toon-lab` 명령으로도 실행할 수 있습니다. [폰트 설치 안내](docs/public/FONTS.md)와 [문제 해결](docs/public/TROUBLESHOOTING.md)도 볼 수 있습니다.
 
 ## 제작 흐름
 
@@ -100,7 +100,7 @@ Python이나 폰트가 인식되지 않으면 가상 환경의 Python으로 `-m 
 
 ### 기본 제작 도구
 
-- **생성형 AI 이미지 도구**: GPT 계열의 이미지 생성 도구 등, 현재 에이전트에서 사용할 수 있는 도구로 컷 원화를 만듭니다. 사용할 도구에서 이미지 생성과 결과 파일 저장이 가능해야 합니다. 특정 서비스의 계정이나 API 연동은 이 저장소에 포함되지 않습니다.
+- **이미지 생성 백엔드(모두 선택·명시적 실행)**: 기본은 에이전트에 연결된 이미지 도구(`imagegen`)이며, 원할 경우 클라우드 이미지 API(`openai`, `gemini`, `--allow-external-api` 필수), 로컬 이미지 모델 서버·CLI(`local-openai`, `local-comfy`, `local-a1111`, `local-cmd`, 기본 루프백 전용), 직접 작화(`manual`)까지 모두 연결할 수 있습니다. `python -m src providers`로 로컬 설정을 확인하세요. 계정·SDK·모델 가중치는 포함하지 않으며, 사용 전 API 약관과 로컬 모델·LoRA 라이선스를 직접 확인해야 합니다. [이미지 생성 백엔드와 저작권·라이선스 안내](docs/public/IMAGE_PROVIDERS.md)
 - **Python · [Pillow](https://github.com/python-pillow/Pillow)**: 원고와 컷 파일을 처리하고, 생성된 원화에 말풍선·한글 대사를 올린 뒤 세로 이미지로 조립합니다. Python 패키지 의존성은 [requirements.txt](requirements.txt)에 있습니다. [Pillow 라이선스 안내](https://pillow.readthedocs.io/en/stable/about.html#license)
 - **[Pretendard](https://github.com/orioncactus/pretendard)**: 한글 식자에 사용하는 SIL OFL 글꼴입니다. 기본 Medium(500), 강조 Bold(700)을 사용합니다. [원본 라이선스](https://github.com/orioncactus/pretendard/blob/v1.3.9/LICENSE) · [글꼴 준비와 라이선스 안내](docs/public/FONTS.md)
 

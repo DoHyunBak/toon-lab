@@ -142,16 +142,17 @@ def compress_file(source, output):
     return report
 
 
-def main():
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path, help="New PNG path; never overwritten")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         print(json.dumps(compress_file(args.source, args.output), ensure_ascii=False, indent=2))
     except (OSError, ValueError, zlib.error) as exc:
         parser.exit(2, f"PNG compression failed: {exc}\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

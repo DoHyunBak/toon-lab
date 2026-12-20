@@ -44,7 +44,7 @@ Work files and results are saved under `workspace/local/`. In the job folder rep
 
 - **`full_strip.png`** — the complete vertical strip.
 - **`slice_001.png` and subsequent slices** — split vertical images.
-- **`read.html`** — a browser preview, when a review package with a disclosure notice was created.
+- **`read.html`** — a self-contained browser review viewer with mobile (`390px`), medium (`600px`), and full (`800px`) width toggles plus slice guides, when a review package with a disclosure notice was created.
 
 If no image-generation tool is available, use the offline demo below to try lettering and assembly. See the [agent image workflow](docs/public/AGENT_IMAGE_WORKFLOW.md) for detailed commands. The linked operating guides are primarily in Korean; README guidance is available in all three languages above.
 
@@ -84,7 +84,7 @@ python3 -m venv .venv
 
 The font setup tool downloads official Pretendard files and the OFL notice and verifies their hashes. After the demo, open `workspace/06_output_webtoon/demo/full_strip.png`. The demo uses a sample manuscript and synthetic placeholder artwork.
 
-For missing Python or font prerequisites, run `-m src.factory doctor` with your virtual environment's Python. See [fonts](docs/public/FONTS.md) and [troubleshooting](docs/public/TROUBLESHOOTING.md).
+For missing Python or font prerequisites, run `-m src doctor` (or `-m src.factory doctor`) with your virtual environment's Python. You can also run `python -m src --help` for the unified CLI (`init`, `setup-fonts --check`, `prepare`, `next`, `import`, `build`, `package`, `compress`, `release`), or install the package locally with `pip install -e .` to use the `toon-lab` command. See [fonts](docs/public/FONTS.md) and [troubleshooting](docs/public/TROUBLESHOOTING.md).
 
 ## Production workflow
 
@@ -99,7 +99,7 @@ See the [production runbook](docs/public/PRODUCTION_RUNBOOK.md) and [lettering a
 
 ### Core tools
 
-- **Generative AI image tool:** Use a tool available to the agent, such as a GPT-based image tool. It must support image generation and saving the result. Service accounts and provider API integrations are not supplied by this repository.
+- **Image generation backends (all opt-in):** Use the agent's connected image tool (`imagegen`, default), cloud image APIs (`openai`, `gemini` with explicit `--allow-external-api`), local image servers or CLI runners (`local-openai`, `local-comfy`, `local-a1111`, `local-cmd` on loopback by default), or hand-drawn/external artwork (`manual`). Run `python -m src providers` to inspect local configuration. No API accounts, SDKs, or model weights are supplied; verify actual API terms and local model/LoRA licenses before use. See [image providers and licensing](docs/public/IMAGE_PROVIDERS.md).
 - **Python and [Pillow](https://github.com/python-pillow/Pillow):** Process manuscript and panel files, render balloons and Korean lettering, and assemble vertical images. Dependencies are in [requirements.txt](requirements.txt). [Pillow licensing](https://pillow.readthedocs.io/en/stable/about.html#license).
 - **[Pretendard](https://github.com/orioncactus/pretendard):** SIL OFL font for Korean lettering; Medium (500) by default and Bold (700) for emphasis. [Original license](https://github.com/orioncactus/pretendard/blob/v1.3.9/LICENSE) · [Font setup and policy](docs/public/FONTS.md).
 

@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 import re
 
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 
 CRITERIA = {
@@ -55,6 +58,11 @@ def _inside(root, relative):
 def load_references(catalog_path, reference_ids):
     """Validate and read only selected originals/metadata; never mutate the library."""
     selected = _ids(reference_ids)
+    if selected and Image is None:
+        raise ValueError(
+            "Pillow is required to verify reference images. "
+            "Install dependencies with: python -m pip install -r requirements.txt"
+        )
     catalog_path = Path(catalog_path).resolve()
     catalog = _read(catalog_path)
     entries = catalog.get("references") if isinstance(catalog, dict) else None

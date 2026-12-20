@@ -18,7 +18,7 @@
 [세션 상태와 재개](SESSION_CONTINUITY.md)를 따른다.
 
 공개 스킬의 원본은 다음 문서다. 스킬을 설치했다는 사실은 모델, 서비스 계정,
-작품 입력, 생성·전송 권한이나 이미지 도구 연결가 완료됐다는 뜻이 아니다.
+작품 입력, 생성·전송 권한이나 이미지 도구 연결이 완료됐다는 뜻이 아니다.
 
 - [toon-production](skills/toon-production/SKILL.md): 원고에서 검토본·증빙까지 제작.
 - [toon-recover](skills/toon-recover/SKILL.md): 실패·중단·컨텍스트 변경 뒤 안전한 재개.

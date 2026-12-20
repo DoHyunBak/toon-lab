@@ -4,9 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from PIL import Image
-
 from .factory import _load, _owned, _read, _save, _sha, job_status
+from .image_providers import SUPPORTED_PROVIDERS
 from .plagiarism import plagiarism_status
 from .reference_guidance import review_summary
 from .generation_policy import MODE, POLICY_VERSION, validate_generation_job
@@ -79,7 +78,7 @@ def _provenance(job, root):
                 missing.append(f"{cut['id']}: preserved original hash differs")
         except (OSError, ValueError, KeyError):
             missing.append(f"{cut['id']}: preserved original missing")
-        if item.get("provider") != "imagegen":
+        if item.get("provider") not in SUPPORTED_PROVIDERS:
             missing.append(f"{cut['id']}: unsupported generation provider; preserve the original job and use a supported import route")
     return missing
 
@@ -108,13 +107,19 @@ def next_action(job_dir, cut_id=None):
     status = job_status(root)
     if status["changed"]:
         return {"action": "repair_inputs", "issues": status["changed"]}
-    workflow=workflow_status(root,job)
-    if workflow['status'] in {'held','stale'}:
-        return {'action':'resolve_workflow_review','workflow_review':workflow}
-    reviewed_workflow=workflow['status']=='reviewed'
-    if job['generation_input_mode'] == OWN_MODE and not reviewed_workflow:
-        return {'action':'adopt_workflow','generation_input_mode':OWN_MODE,
-                'instruction':'Connect the actual own-episode1 permissions, license conditions and workflow-change evidence with adopt-workflow before generation.'}
+    workflow = workflow_status(root, job)
+    if workflow["status"] in {"held", "stale"}:
+        return {"action": "resolve_workflow_review", "workflow_review": workflow}
+    reviewed_workflow = workflow["status"] == "reviewed"
+    if job["generation_input_mode"] == OWN_MODE and not reviewed_workflow:
+        return {
+            "action": "adopt_workflow",
+            "generation_input_mode": OWN_MODE,
+            "instruction": (
+                "Connect the actual own-episode1 permissions, license conditions "
+                "and workflow-change evidence with adopt-workflow before generation."
+            ),
+        }
     if not reviewed_workflow:
         legal = _legal_action(root, status, "preflight")
         if legal:
@@ -145,13 +150,22 @@ def next_action(job_dir, cut_id=None):
                 "instruction": "Inspect raw art and lettered output at full and mobile scale; fill a COPY of the current review template with observed notes, then review --report FILE. Do not edit its bound hashes."}
     screening = plagiarism_status(root, job)
     if reviewed_workflow:
-        return {'action':'ready','output_manifest':status['output']['manifest'],
-                'cut_count':len(job['cuts']),'technical_output_valid':True,
-                'agent_visual_review':'passed','generation_input_mode':job['generation_input_mode'],
-                'generation_policy_version':job['generation_policy_version'],'workflow_review':workflow,
-                'routine_jev_required':False,'actual_similarity_screening':screening,
-                'actual_legal_screenings':status['legal_qa'],'legal_clearance':'not_issued',
-                'editorial_approval':'not_reviewed','publication_approval':'not_granted'}
+        return {
+            "action": "ready",
+            "output_manifest": status["output"]["manifest"],
+            "cut_count": len(job["cuts"]),
+            "technical_output_valid": True,
+            "agent_visual_review": "passed",
+            "generation_input_mode": job["generation_input_mode"],
+            "generation_policy_version": job["generation_policy_version"],
+            "workflow_review": workflow,
+            "routine_jev_required": False,
+            "actual_similarity_screening": screening,
+            "actual_legal_screenings": status["legal_qa"],
+            "legal_clearance": "not_issued",
+            "editorial_approval": "not_reviewed",
+            "publication_approval": "not_granted",
+        }
     if screening.get("status") != "passed":
         needs_review = screening.get("status") in {"screened", "needs_human_review"}
         command = (f'.\\factory.ps1 plagiarism-review "{root}" --report FILE' if needs_review else

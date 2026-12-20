@@ -455,12 +455,12 @@ def format_script(input_path: str | Path, output_dir: str | Path, cuts_per_page:
     return index
 
 
-def main() -> None:
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Format a script into native Comicalizer batches of at most two pages")
     parser.add_argument("input", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--cuts-per-page", type=int, default=4)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         index = format_script(args.input, args.output_dir, args.cuts_per_page)
     except (OSError, ValueError) as error:
@@ -468,7 +468,8 @@ def main() -> None:
     print(f"{len(index['batches'])} batch(es), {sum(len(batch['cut_ids']) for batch in index['batches'])} cuts -> {args.output_dir}")
     for warning in index["warnings"]:
         print("warning: " + warning)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

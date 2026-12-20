@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "note": "Copy to workspace/local/ and customize. Never commit real API keys, private paths, or model weights.",
+  "scenarios": {
+    "agent_tool": {
+      "provider": "imagegen",
+      "description": "Default mode: generate with the AI agent's connected image tool and import locally."
+    },
+    "openai_api": {
+      "provider": "openai",
+      "model": "gpt-image-1",
+      "base_url": "https://api.openai.com/v1",
+      "credential_env": "OPENAI_API_KEY",
+      "requires_flag": "--allow-external-api",
+      "license_check": "Verify current OpenAI / provider API terms and account data-retention settings."
+    },
+    "gemini_api": {
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-image",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "credential_env": "GEMINI_API_KEY",
+      "requires_flag": "--allow-external-api",
+      "license_check": "Verify current Google Gemini API terms and paid/free tier data handling."
+    },
+    "local_openai_server": {
+      "provider": "local-openai",
+      "model": "local-image",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "optional_credential_env": "LOCAL_IMAGE_API_KEY",
+      "license_check": "Verify the exact license of every local model checkpoint and LoRA."
+    },
+    "local_comfyui": {
+      "provider": "local-comfy",
+      "base_url": "http://127.0.0.1:8188",
+      "workflow_placeholders": [
+        "{{PROMPT}}",
+        "{{NEGATIVE_PROMPT}}",
+        "{{WIDTH}}",
+        "{{HEIGHT}}",
+        "{{SEED}}"
+      ],
+      "license_check": "Verify ComfyUI, custom nodes, checkpoint, VAE, and LoRA licenses separately."
+    },
+    "local_a1111_or_forge": {
+      "provider": "local-a1111",
+      "base_url": "http://127.0.0.1:7860",
+      "steps": 24,
+      "cfg_scale": 6.5,
+      "license_check": "Verify WebUI and checkpoint/LoRA licenses separately."
+    },
+    "local_cli_command": {
+      "provider": "local-cmd",
+      "command": [
+        "python",
+        "workspace/local/my_diffusers_runner.py",
+        "--prompt-file",
+        "{prompt_file}",
+        "--output",
+        "{output}",
+        "--width",
+        "{width}",
+        "--height",
+        "{height}",
+        "--seed",
+        "{seed}"
+      ],
+      "license_check": "Executed with shell=False; verify script and model weight licenses."
+    },
+    "manual_artwork": {
+      "provider": "manual",
+      "description": "Import hand-drawn or externally edited PNG artwork with `import --provider manual`."
+    }
+  }
+}

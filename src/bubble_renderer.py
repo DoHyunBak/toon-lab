@@ -1,7 +1,7 @@
 """Pixel-measured Korean lettering without cropping the source artwork.
 
 Balloon geometry adapted from ahmet360/manga-studio ``bubbles.py`` (MIT).
-Copyright (c) 2026 ahmet360. See THIRD_PARTY_NOTICES.md and vendor/manga-studio/LICENSE.
+Copyright (c) 2026 ahmet360. See THIRD_PARTY_NOTICES.md.
 Source: https://github.com/ahmet360/manga-studio/blob/main/bubbles.py
 
 ``box`` is [left, top, width, height], normalized to the image; it includes
@@ -307,8 +307,9 @@ def render_bubbles(image: Image.Image, dialogue: list[dict], *, font_path=None,
             entry_font_size = entry.get("font_size", font_size)
             if type(entry_font_size) is not int or entry_font_size < min_font_size:
                 raise BubbleLayoutError("font_size must be an integer at least min_font_size.")
+            chosen_font = entry_font(entry, font_path)
             for size in range(entry_font_size, min_font_size - 1, -1):
-                font = _load_font(entry_font(entry, font_path), size, text)
+                font = _load_font(chosen_font, size, text)
                 padding = max(8, math.ceil(size * .4)) + (3 if kind == "sfx" else 0)
                 if explicit:
                     allocation = explicit
@@ -393,9 +394,11 @@ def main(argv=None):
                                       font_size=args.font_size, min_font_size=args.min_font_size)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         rendered.save(args.output)
-        assert args.output.is_file() and args.output.stat().st_size > 0, "Missing/empty lettered image"
+        if not args.output.is_file() or args.output.stat().st_size == 0:
+            raise OSError("Missing/empty lettered image")
         with Image.open(args.output) as saved:
-            assert saved.size == rendered.size, "Unexpected lettered image dimensions"
+            if saved.size != rendered.size:
+                raise OSError("Unexpected lettered image dimensions")
             saved.verify()
     except (OSError, ValueError) as error:
         parser.exit(2, f"bubble_renderer: {error}\n")

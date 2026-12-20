@@ -12,16 +12,33 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sys
 import tempfile
 from datetime import datetime, timezone
 
-from PIL import Image, ImageOps
+try:
+    from PIL import Image, ImageOps
+except ImportError:
+    Image = None
+    ImageOps = None
 
 from .script_formatter import format_script, validate_episode
-from .webtoon_stitcher import stitch_episode
-from .reference_guidance import load_references, make_review, review_summary
+
+try:
+    from .webtoon_stitcher import stitch_episode
+except ImportError:
+    stitch_episode = None
+
+try:
+    from .reference_guidance import load_references, make_review, review_summary
+except ImportError:
+    load_references = None
+    make_review = None
+    review_summary = None
+
 from .generation_policy import (MODE, POLICY_VERSION, BRIEF_PREFIX,
                                 validate_text_inputs, validate_generation_job)
+from .image_providers import SUPPORTED_PROVIDERS
 from .owned_episode_reference import (MODE as OWN_MODE, POLICY_VERSION as OWN_POLICY_VERSION,
                                       BRIEF_PREFIX as OWN_BRIEF_PREFIX, validate_source as validate_owned_source,
                                       load_owned_references)
@@ -29,6 +46,14 @@ from .owned_episode_reference import (MODE as OWN_MODE, POLICY_VERSION as OWN_PO
 
 GENERATOR = "webtoon-factory-imagegen"
 DEFAULT_REFERENCE_CATALOG = Path(__file__).resolve().parents[1] / "workspace/references/catalog.json"
+
+
+def _require_pillow(feature: str) -> None:
+    if Image is None or ImageOps is None or stitch_episode is None or load_references is None:
+        raise ValueError(
+            f"Pillow is required for {feature}. "
+            "Install dependencies with: python -m pip install -r requirements.txt"
+        )
 
 
 def _sha(path):
@@ -176,7 +201,7 @@ def prepare_job(episode_path, job_dir, characters_path=None, *, reference_ids=No
         stage = Path(temporary)
         # Rebase guides to absolute paths before moving the staged job.
         chunks = stage / "conti"
-        index = format_script(source, chunks)
+        format_script(source, chunks)
         episode = _read(chunks / "episode.json")
         (validate_owned_source if owned else validate_text_inputs)(episode)
         _validate_ids([cut["id"] for cut in episode["cuts"]])
@@ -199,7 +224,7 @@ def prepare_job(episode_path, job_dir, characters_path=None, *, reference_ids=No
         # Re-format a rebased temporary manifest to preserve valid chunk artifact hashes.
         rebased = stage / "rebased.json"
         _save(rebased, episode)
-        index = format_script(rebased, stage / "final_conti")
+        format_script(rebased, stage / "final_conti")
         (stage / "prompts").mkdir()
         (stage / "source").mkdir()
         shutil.copyfile(source, stage / "source" / source.name)
@@ -256,15 +281,28 @@ def prepare_job(episode_path, job_dir, characters_path=None, *, reference_ids=No
     return job
 
 
-def import_cut(job_dir, cut_id, image_path, prompt_file=None, replace=False, *, provider="imagegen", used_reference_ids=None):
+def import_cut(
+    job_dir,
+    cut_id,
+    image_path,
+    prompt_file=None,
+    replace=False,
+    *,
+    provider="imagegen",
+    model=None,
+    used_reference_ids=None,
+):
     """Preserve source bytes and a lossless normalized PNG; retain previous versions."""
+    _require_pillow("import")
     root, job = _load(job_dir)
     validate_generation_job(root, job)
     owned = job['generation_input_mode'] == OWN_MODE
     if used_reference_ids and not owned:
         raise ValueError("Text-only generation cannot declare image references as used")
-    if provider != "imagegen":
+    if provider not in SUPPORTED_PROVIDERS:
         raise ValueError("Unsupported generation provider")
+    if model is not None and (not isinstance(model, str) or not model.strip() or len(model) > 160):
+        raise ValueError("model must be a nonempty string of at most 160 characters")
     record = next((cut for cut in job["cuts"] if cut["id"] == cut_id), None)
     if record is None:
         raise ValueError(f"Unknown cut ID: {cut_id}")
@@ -308,7 +346,8 @@ def import_cut(job_dir, cut_id, image_path, prompt_file=None, replace=False, *, 
         saved.verify()
     imported = {"image": relative, "sha256": _sha(target), "size": list(normalized.size),
                 "original": original_relative, "source_path": str(source), "source_sha256": _sha(original),
-                "provider": provider, "provider_verification": "declared", "reference_usage": "not_verified",
+                "provider": provider, "model": model.strip() if isinstance(model, str) else None,
+                "provider_verification": "declared", "reference_usage": "not_verified",
                 "visual_reference_usage": {"status": "declared" if used_reference_ids is not None else "not_recorded",
                                            "ids": used_reference_ids},
                 "prompt": prompt, "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest() if prompt else None,
@@ -390,6 +429,7 @@ def job_status(job_dir):
 
 
 def build_job(job_dir, output_dir=None, *, overwrite=False, **stitch_options):
+    _require_pillow("build")
     root, job = _load(job_dir)
     status = job_status(root)
     if status["missing"] or status["changed"]:
@@ -439,7 +479,8 @@ def main(argv=None):
     importer.add_argument("cut_id")
     importer.add_argument("image", type=Path)
     importer.add_argument("--prompt-file", type=Path)
-    importer.add_argument("--provider", choices=["imagegen"], default="imagegen")
+    importer.add_argument("--provider", choices=list(SUPPORTED_PROVIDERS), default="imagegen")
+    importer.add_argument("--model", help="Optional model/checkpoint identifier declared for provenance")
     importer.add_argument("--replace", action="store_true")
     usage = importer.add_mutually_exclusive_group()
     usage.add_argument("--used-reference", action="append", help="actually supplied visual reference ID (operator declaration)")
@@ -476,8 +517,13 @@ def main(argv=None):
     legal_review.add_argument("--stage", choices=("preflight", "final"), default="preflight")
     workflow = commands.add_parser("adopt-workflow", help="실제 입력 권한·라이선스 근거를 검토 공정에 연결; 법적 인증 아님")
     workflow.add_argument("job", type=Path)
-    workflow.add_argument("--record",type=Path,required=True)
+    workflow.add_argument("--record", type=Path, required=True)
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError):
+            pass
     try:
         if args.command == "doctor":
             from .runtime_check import check_runtime
@@ -493,7 +539,8 @@ def main(argv=None):
             print(f"{result['title']}: {len(result['cuts'])}컷 준비 → {args.output_dir}")
             print("에이전트의 이미지 생성 도구로 원화를 만든 후 import 합니다. 다음 단계는 next로 확인하세요.")
         elif args.command == "import":
-            result = import_cut(args.job, args.cut_id, args.image, args.prompt_file, args.replace, provider=args.provider,
+            result = import_cut(args.job, args.cut_id, args.image, args.prompt_file, args.replace,
+                                provider=args.provider, model=args.model,
                                 used_reference_ids=[] if args.no_visual_references else args.used_reference)
             print(f"{args.cut_id}: 등록 {result['size'][0]}×{result['size'][1]} → {result['image']}")
         elif args.command == "build":
@@ -517,7 +564,7 @@ def main(argv=None):
             print(json.dumps(submit_plagiarism_review(args.job, args.report), ensure_ascii=False, indent=2))
         elif args.command == "adopt-workflow":
             from .workflow_policy import adopt_workflow
-            print(json.dumps(adopt_workflow(args.job,args.record),ensure_ascii=False,indent=2))
+            print(json.dumps(adopt_workflow(args.job, args.record), ensure_ascii=False, indent=2))
         elif args.command == "legal-check":
             from .legal_qa import run_legal_check
             result = run_legal_check(args.job, args.index, stage=args.stage, max_requests=args.max_requests)

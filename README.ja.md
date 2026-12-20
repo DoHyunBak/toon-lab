@@ -44,7 +44,7 @@ cd toon-lab
 
 - **`full_strip.png`**：1話全体をまとめた縦長画像。
 - **`slice_001.png` 以降**：分割した縦長画像。
-- **`read.html`**：開示文を含むレビュー用パッケージを作成した場合のブラウザープレビュー。
+- **`read.html`**：開示文を含むレビュー用パッケージを作成した場合の、モバイル（`390px`）・中間（`600px`）・原寸（`800px`）幅切替と分割線表示付きのオフラインブラウザープレビュー。
 
 画像生成ツールがない場合でも、下記のオフラインデモで文字入れと組み立てを試せます。詳細なコマンドは[エージェント画像制作手順](docs/public/AGENT_IMAGE_WORKFLOW.md)を参照してください。リンク先の運用文書は主に韓国語です。READMEは上記の3言語で提供しています。
 
@@ -84,7 +84,7 @@ python3 -m venv .venv
 
 フォント準備ツールは公式PretendardファイルとOFL通知を取得し、ハッシュを確認します。終了後に `workspace/06_output_webtoon/demo/full_strip.png` を開いてください。デモはサンプル原稿と合成された仮画像を使用します。
 
-Pythonやフォントの準備状況は、仮想環境のPythonで `-m src.factory doctor` を実行して確認できます。[フォント案内](docs/public/FONTS.md)と[トラブルシューティング](docs/public/TROUBLESHOOTING.md)も参照してください。
+Pythonやフォントの準備状況は、仮想環境のPythonで `-m src doctor`（または `-m src.factory doctor`）を実行して確認できます。統合CLIは `python -m src --help`（`init`、`setup-fonts --check`、`prepare`、`next`、`import`、`build`、`package`、`compress`、`release`）で利用でき、`pip install -e .` でローカルインストールすると `toon-lab` コマンドも使えます。[フォント案内](docs/public/FONTS.md)と[トラブルシューティング](docs/public/TROUBLESHOOTING.md)も参照してください。
 
 ## 制作の流れ
 
@@ -99,7 +99,7 @@ Pythonやフォントの準備状況は、仮想環境のPythonで `-m src.facto
 
 ### 基本ツール
 
-- **画像生成AIツール**：GPT系の画像生成ツールなど、エージェントで使用可能なツールで原画を作ります。画像の生成と結果ファイルの保存が必要です。サービスのアカウントやプロバイダーのAPI接続はこのリポジトリに含まれません。
+- **画像生成バックエンド（すべて任意・明示的実行）**：標準はエージェント接続の画像ツール（`imagegen`）ですが、クラウド画像API（`openai`、`gemini`、`--allow-external-api` 必須）、ローカル画像モデルサーバー・CLI（`local-openai`、`local-comfy`、`local-a1111`、`local-cmd`、標準でループバック限定）、手描き・外部アプリ原画（`manual`）にも対応します。`python -m src providers` でローカル設定を確認できます。アカウント・SDK・モデルの重みは含まれないため、利用前にAPI規約とローカルモデル・LoRAのライセンスを必ず確認してください。[画像生成バックエンドと著作権・ライセンス案内](docs/public/IMAGE_PROVIDERS.md)
 - **Python・[Pillow](https://github.com/python-pillow/Pillow)**：原稿と画像の処理、吹き出しと韓国語の文字入れ、縦長画像の組み立てに使います。依存パッケージは [requirements.txt](requirements.txt) にあります。[Pillowライセンス](https://pillow.readthedocs.io/en/stable/about.html#license)
 - **[Pretendard](https://github.com/orioncactus/pretendard)**：韓国語の文字入れに使うSIL OFLフォントです。標準はMedium（500）、強調はBold（700）です。[原ライセンス](https://github.com/orioncactus/pretendard/blob/v1.3.9/LICENSE) · [フォントの準備と方針](docs/public/FONTS.md)
 

@@ -1,17 +1,5 @@
 # 제작 운영과 완료 증빙
 
-## 2026-11-03 완성본 PNG 적재 전 압축
-
-신규 완성본의 최종 조립·실제 검수 후 Drive 적재 전에 루트 `compress_png.py`를 실행한다.
-[무손실 압축 사용법과 다른 세션용 프롬프트](PNG_COMPRESSION.md)를 따른다.
-`python compress_png.py "workspace/delivery/master.png" "workspace/delivery/compressed/001화 - 회차 제목.png"`
-
-원본·기존 출력은 보존한다. 압축 영수증의 스캔라인/비-IDAT 청크 동일성과 전후 SHA-256·크기를
-확인하고, 실제 Drive 원본 바이트 readback을 출력 해시·크기와 대조한다. 완성본에는 PNG만,
-압축 전 원본·JSON·증빙은 작품별 백업/기록 폴더에 둔다. 용량 감소가 없어 원본을 채택해도 정상이다.
-압축 실패 시 적재를 중단한다. 로컬 압축은 작품 승인·원격 검증을 대신하지 않는다.
-
-
 컷 크기·호흡·실측 말풍선·꼬리·효과 배치는
 [편집·식자 제작 기준](EDITORIAL_LETTERING_PLAYBOOK.md)을 따른다. 승인 사례의 판단을
 현재 원고와 원화에 적용하고, 기존 회차 좌표를 복사해 품질 승인으로 취급하지 않는다.
@@ -197,7 +185,23 @@ python -m src.factory next workspace/local/jobs/episode_v1
 사전학습의 공개되지 않은 자료별 권리나 인터넷 전체 유사성을 확인했다고 주장하지 않는다.
 기존 산출물에 남은 불확실성은 새 공정 문서로 소급 삭제하지 않는다.
 
-## 6. Google Drive·로컬 보관
+## 6. 완성본 압축·Google Drive·로컬 보관
+
+### 완성본 PNG 적재 전 무손실 압축
+
+신규 완성본의 최종 조립·실제 검수 후 Drive 적재 전에 루트 `compress_png.py`를 실행한다.
+[무손실 압축 사용법과 다른 세션용 프롬프트](PNG_COMPRESSION.md)를 따른다.
+
+```sh
+python compress_png.py "workspace/delivery/master.png" "workspace/delivery/compressed/001화 - 회차 제목.png"
+```
+
+원본·기존 출력은 보존한다. 압축 영수증의 스캔라인/비-IDAT 청크 동일성과 전후 SHA-256·크기를
+확인하고, 실제 Drive 원본 바이트 readback을 출력 해시·크기와 대조한다. 완성본에는 PNG만,
+압축 전 원본·JSON·증빙은 작품별 백업/기록 폴더에 둔다. 용량 감소가 없어 원본을 채택해도 정상이다.
+압축 실패 시 적재를 중단한다. 로컬 압축은 작품 승인·원격 검증을 대신하지 않는다.
+
+### 기록 보관과 readback
 
 보존된 모든 허용된 제작 단계의 이미지와 텍스트, 수정/거절본, 검수·결정·결과 연결을
 작품별 Google Drive 비공개 전용 폴더에 통합한다. 요약이나 연락시트로 전체 원본 기록을 대체하지 않는다.

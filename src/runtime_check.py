@@ -29,8 +29,11 @@ def check_runtime(*, project_root=None, reference_catalog=None) -> dict:
         ImageDraw = importlib.import_module("PIL.ImageDraw")
         checks["pillow"] = {"status": "pass", "detail": f"Pillow {pillow.__version__}"}
     except ImportError as error:
-        checks["pillow"] = {"status": "blocked", "detail": str(error),
-                            "action": "Run .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt."}
+        checks["pillow"] = {
+            "status": "blocked",
+            "detail": str(error),
+            "action": f"Run {sys.executable} -m pip install -r requirements.txt.",
+        }
         Image = ImageDraw = None
 
     try:

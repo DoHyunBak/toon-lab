@@ -57,15 +57,24 @@ software and user-supplied materials or external services.
 
 ## Separately installed dependencies and services
 
-- Pillow is installed separately through `requirements.txt`. Its MIT-CMU license
-  and notices for bundled components remain applicable to that dependency.
+- Pillow is installed separately through `requirements.txt` (and declared in `pyproject.toml`).
+  Its MIT-CMU license and notices for bundled components remain applicable to that dependency.
   This source-only release does not redistribute Pillow wheels or `.venv`.
   If you distribute a runtime or binary bundle, review and retain its actual
   dependency notices. See [Pillow licensing](https://pillow.readthedocs.io/en/stable/about.html#license).
+- Optional local editable/package installation via `pyproject.toml` uses `setuptools` (MIT),
+  which is a standard build-time tool and is not bundled in this repository.
 - Font binaries are not bundled. Supply a font whose license permits your use.
   For example, redistributing a Pretendard font requires its applicable SIL OFL
   notice and conditions; using a font and redistributing its binary are separate
   actions. See [Pretendard v1.3.9 license](https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/LICENSE).
+- Optional image-generation adapters (`src/image_providers.py`) communicate only through
+  standard HTTP or operator-supplied subprocess boundaries using the Python standard library.
+  No cloud provider SDKs, API accounts, credits, local inference runtimes (such as ComfyUI,
+  Automatic1111/Forge, diffusers, or stable-diffusion.cpp), model weights, checkpoints, VAEs,
+  or LoRAs are bundled or linked. Each external API service, local runtime, and model weight
+  retains its own license and terms (including any non-commercial or revenue-cap restrictions).
+  See [Image providers and licensing](docs/public/IMAGE_PROVIDERS.md).
 - TypeSafe/Jev and image-generation providers are external services. The MIT
   license of this client code does not supply an API account, credits, service
   rights or a model-weight license. The optional TypeSafe agent skill has its

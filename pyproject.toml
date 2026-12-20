@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toon-lab"
+version = "0.2.0"
+description = "Local vertical-scroll webtoon lettering, layout, stitching, and review pipeline for AI-generated artwork."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+  "Pillow==13.0.0",
+]
+
+[project.scripts]
+toon-lab = "src.cli:main"
+toon-factory = "src.factory:main"
+
+[tool.setuptools]
+py-modules = ["compress_png"]
+
+[tool.setuptools.packages.find]
+include = ["src*", "tools*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120

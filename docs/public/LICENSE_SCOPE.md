@@ -37,12 +37,18 @@ If a distributor later includes a font, the font's license and notices must be
 reviewed and preserved separately. The software MIT license does not relicense
 a font, image, model resource or other third-party asset.
 
-## External services and user content
+## External services, local models, and user content
 
-TypeSafe/Jev and image-generation providers are separate services. Users need
-their own permitted access and must comply with the applicable account, service,
-data-processing and input-use conditions. This software license supplies no
-service credits, access credentials, downloadable model or model-weight license.
+TypeSafe/Jev, cloud image-generation APIs (such as OpenAI, Google Gemini/Imagen, or
+OpenAI-compatible services), and local image model runtimes/weights (such as ComfyUI,
+Automatic1111/Forge, diffusers, sd.cpp, checkpoints, VAEs, and LoRAs) are separate
+external services or third-party assets. The MIT license of `src/image_providers.py`
+covers the adapter source code only; it supplies no service credits, access credentials,
+downloadable model, or model-weight license. Local model weights vary widely in licensing
+(including non-commercial or revenue-cap restrictions), so users must verify the exact
+license of every runtime, checkpoint, and LoRA before commercial use or redistribution.
+See [Image providers and licensing](IMAGE_PROVIDERS.md).
+
 An agent skill's open-source license is distinct from the provider's service
 contract. Review current official terms before submitting private materials;
 do not interpret a no-training statement as a no-retention agreement.

@@ -34,9 +34,11 @@ def _digest(path: Path) -> str:
 
 
 def _verify_image(path: Path, size: tuple[int, int]) -> None:
-    assert path.is_file() and path.stat().st_size > 0, f"Missing/empty image: {path}"
+    if not path.is_file() or path.stat().st_size == 0:
+        raise OSError(f"Missing/empty image: {path}")
     with Image.open(path) as image:
-        assert image.size == size, f"Unexpected image dimensions: {path}"
+        if image.size != size:
+            raise OSError(f"Unexpected image dimensions: {path}")
         image.verify()
 
 
@@ -253,7 +255,8 @@ def stitch_episode(
                   "note": "PNG slices are lossless; platform byte limits require separate verification."}
         (stage / "manifest.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                                             encoding="utf-8")
-        assert (stage / "manifest.json").stat().st_size > 0
+        if (stage / "manifest.json").stat().st_size == 0:
+            raise OSError("Emitted manifest.json is empty")
         output.mkdir(parents=True, exist_ok=True)
         if fonts:
             (output / 'licenses').mkdir(exist_ok=True)
@@ -265,7 +268,8 @@ def stitch_episode(
         for stale in old_paths - new_paths:
             stale.unlink(missing_ok=True)
         os.replace(stage / "manifest.json", old_manifest)
-        assert old_manifest.is_file() and old_manifest.stat().st_size > 0
+        if not old_manifest.is_file() or old_manifest.stat().st_size == 0:
+            raise OSError("Published manifest.json is missing or empty")
     return old_manifest
 
 

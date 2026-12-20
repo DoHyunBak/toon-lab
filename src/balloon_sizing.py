@@ -23,8 +23,17 @@ def measure_balloon(text, *, font_path, font_size=32, variant="B", max_width=Non
     """
     if variant not in ("B", "C"):
         raise ValueError("variant must be B or C")
-    if not isinstance(font_size, int) or font_size <= 0:
+    if isinstance(font_size, bool) or not isinstance(font_size, int) or font_size <= 0:
         raise ValueError("font_size must be a positive integer")
+    if max_width is not None and (
+        isinstance(max_width, bool)
+        or not isinstance(max_width, (int, float))
+        or not math.isfinite(max_width)
+        or max_width <= 0
+    ):
+        raise ValueError("max_width must be a finite positive number")
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")
     lines = text.split("\n")
     if any(not line.strip() for line in lines):
         raise ValueError("Supply nonempty authored lines; split blank paragraphs separately")

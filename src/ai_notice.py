@@ -33,6 +33,87 @@ def _sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def _render_review_html(title: str, parts: list[dict], *, width: int = 800, total_height: int = 0) -> str:
+    """Build a self-contained offline reviewer HTML with mobile/desktop width toggles."""
+    escaped_title = html.escape(title)
+    total_height = total_height or sum(int(part["height"]) for part in parts)
+    sections = []
+    for index, part in enumerate(parts, 1):
+        src = html.escape(str(part["path"]), quote=True)
+        height = int(part["height"])
+        y = int(part.get("y", 0))
+        sections.append(
+            f'<figure class="slice" data-slice="{index}">'
+            f'<figcaption class="slice-label">#{index:03d} · {src} · {width}×{height}px (y={y})</figcaption>'
+            f'<img src="{src}" width="{width}" height="{height}" alt="검토 원고 {index}">'
+            "</figure>"
+        )
+    body_markup = "".join(sections)
+    return (
+        "<!doctype html>\n"
+        '<html lang="ko">\n'
+        "<head>\n"
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        f"<title>{escaped_title} · 고지 포함 검토본</title>\n"
+        "<style>\n"
+        ":root{--canvas-width:800px;--page-bg:#f4f4f6;--toolbar-bg:#181a1f;--toolbar-fg:#f4f4f6}\n"
+        "*{box-sizing:border-box}\n"
+        "body{margin:0;background:var(--page-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1f2328}\n"
+        "body[data-bg='white']{--page-bg:#ffffff}\n"
+        "body[data-bg='paper']{--page-bg:#f7eee2}\n"
+        "body[data-bg='dark']{--page-bg:#14161a}\n"
+        ".toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;"
+        "background:var(--toolbar-bg);color:var(--toolbar-fg);font-size:13px;border-bottom:1px solid rgba(255,255,255,.12)}\n"
+        ".toolbar .meta{margin-right:auto;opacity:.9}\n"
+        ".toolbar button{appearance:none;border:1px solid rgba(255,255,255,.22);background:transparent;color:inherit;"
+        "padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px}\n"
+        ".toolbar button[aria-pressed='true']{background:#ffffff;color:#181a1f;border-color:#ffffff;font-weight:600}\n"
+        "main{width:100%;max-width:var(--canvas-width);margin:0 auto;background:#ffffff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}\n"
+        ".slice{margin:0;position:relative}\n"
+        ".slice img{display:block;width:100%;height:auto}\n"
+        ".slice-label{display:none;padding:4px 10px;font-size:11px;font-family:monospace;background:#1f2937;color:#f9fafb;border-top:1px dashed #9ca3af}\n"
+        "body.show-guides .slice-label{display:block}\n"
+        "@media print{.toolbar,.slice-label{display:none!important}main{box-shadow:none;max-width:none}}\n"
+        "</style>\n"
+        "</head>\n"
+        '<body data-bg="white">\n'
+        '<header class="toolbar" role="region" aria-label="검토 보기 도구">\n'
+        f'<span class="meta"><strong>{escaped_title}</strong> · {len(parts)}조각 · {width}×{total_height}px · 내부 검토용</span>\n'
+        '<button type="button" data-width="390" aria-pressed="false">모바일 390px</button>\n'
+        '<button type="button" data-width="600" aria-pressed="false">중간 600px</button>\n'
+        '<button type="button" data-width="800" aria-pressed="true">원본 800px</button>\n'
+        '<button type="button" data-bg-btn="white" aria-pressed="true">흰 배경</button>\n'
+        '<button type="button" data-bg-btn="paper" aria-pressed="false">종이 배경</button>\n'
+        '<button type="button" data-bg-btn="dark" aria-pressed="false">어두운 배경</button>\n'
+        '<button type="button" id="toggle-guides" aria-pressed="false">분할선 표시</button>\n'
+        "</header>\n"
+        f"<main>{body_markup}</main>\n"
+        "<script>\n"
+        "(function(){\n"
+        "var root=document.documentElement,body=document.body;\n"
+        "var wBtns=document.querySelectorAll('[data-width]');\n"
+        "wBtns.forEach(function(b){b.addEventListener('click',function(){\n"
+        "root.style.setProperty('--canvas-width',b.dataset.width+'px');\n"
+        "wBtns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});\n"
+        "});});\n"
+        "var bgBtns=document.querySelectorAll('[data-bg-btn]');\n"
+        "bgBtns.forEach(function(b){b.addEventListener('click',function(){\n"
+        "body.dataset.bg=b.dataset.bgBtn;\n"
+        "bgBtns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});\n"
+        "});});\n"
+        "var guide=document.getElementById('toggle-guides');\n"
+        "if(guide){guide.addEventListener('click',function(){\n"
+        "var on=body.classList.toggle('show-guides');\n"
+        "guide.setAttribute('aria-pressed',String(on));\n"
+        "});}\n"
+        "})();\n"
+        "</script>\n"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
 def _save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -214,8 +295,10 @@ def package_review(source_manifest, output_dir, *, notice=DEFAULT_NOTICE, report
                     "status": "internal_review_candidate", "release_approved": False, "blockers": blockers,
                     "new_model_calls": 0, "work_qa_status": "not_transferred_from_source"}
         _save(stage / "manifest.json", manifest)
-        tags = "".join(f'<img src="{p["path"]}" width="800" height="{p["height"]}" alt="검토 원고 {i}">' for i, p in enumerate(parts, 1))
-        (stage / "read.html").write_text('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + html.escape(manifest["title"]) + ' · 고지 포함 검토본</title><style>body{margin:0;background:white}main{max-width:800px;margin:auto}img{display:block;width:100%;height:auto}</style><main>' + tags + '</main></html>', encoding="utf-8")
+        (stage / "read.html").write_text(
+            _render_review_html(manifest["title"], parts, width=800, total_height=full.height),
+            encoding="utf-8",
+        )
         with zipfile.ZipFile(stage / "review_images.zip", "w", zipfile.ZIP_STORED) as archive:
             archive.write(stage / 'font_licenses.json', 'font_licenses.json')
             for license_file in sorted((stage / 'licenses').glob('*.txt')):

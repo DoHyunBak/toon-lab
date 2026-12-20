@@ -40,7 +40,15 @@ class BalloonSizingPortableTests(unittest.TestCase):
         self.assertEqual(exact, result)
 
     def test_invalid_input_does_not_silently_substitute_defaults(self):
-        for kwargs in ({'variant': 'A'}, {'font_size': 0}, {'font_size': 2.5}):
+        for kwargs in (
+            {'variant': 'A'},
+            {'font_size': 0},
+            {'font_size': 2.5},
+            {'font_size': True},
+            {'max_width': True},
+            {'max_width': 0},
+            {'max_width': float('nan')},
+        ):
             with self.assertRaises(ValueError):
                 measure_balloon('시험', font_path=None, **kwargs)
         for text in ('', '  ', '시험\n\n다음'):
