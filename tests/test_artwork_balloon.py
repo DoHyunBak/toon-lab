@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Authored clue layer and artwork-anchored balloon geometry tests."""
 import math
 import unittest

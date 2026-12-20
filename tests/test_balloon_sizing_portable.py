@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Portable typography safety tests with synthetic text and an installed font."""
 import unittest
 

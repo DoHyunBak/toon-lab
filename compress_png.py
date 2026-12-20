@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Losslessly recompress PNG IDAT data; preserve every other chunk verbatim."""
 import argparse
 import hashlib

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Standalone B/C text-measured oval sizing; does not change production rendering."""
 from dataclasses import dataclass
 import math

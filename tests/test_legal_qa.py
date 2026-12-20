@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Synthetic legal-QA control-flow fixtures; never legal or model-accuracy claims."""
 import hashlib
 import json

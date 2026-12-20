@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Selected visual examples and image-bound, explicitly recorded review notes."""
 from __future__ import annotations
 

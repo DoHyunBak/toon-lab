@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Scoped Jev similarity screening; local evidence and review own the ready gate."""
 from __future__ import annotations
 

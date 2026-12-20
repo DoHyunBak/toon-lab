@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Executable agent handoff and image-bound review workflow, using fixture art."""
 import hashlib
 import json

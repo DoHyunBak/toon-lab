@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Explicit adoption of a reviewed production method; never retrospective legal clearance."""
 from __future__ import annotations
 

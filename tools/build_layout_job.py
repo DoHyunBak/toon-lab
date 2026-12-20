@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Bind an existing factory job to semantic assembly and a fresh visual review.
 
 python tools/build_layout_job.py JOB INPUT.json --output-dir NEW [--font FONT]
@@ -9,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +21,65 @@ from src.factory import _load, _owned, _read, _reset_review, _save, _sha, job_st
 from src.generation_policy import validate_generation_job
 from src.workflow_policy import workflow_status
 from tools.apply_layout_policy import run
+
+
+_EDITORIAL_LAYOUT_KEYS = frozenset({
+    "style",
+    "box",
+    "tail",
+    "font_size",
+    "balloon_variant",
+    "art_anchor",
+    "protected_art_boxes",
+    "body_placement",
+    "weight",
+    "font",
+    "ink",
+    "line_width",
+    "angle",
+    "tracking",
+    "halo",
+    "halo_ink",
+    "position",
+})
+
+
+def _text_matches_manuscript(layout_text: str, manuscript_text: str) -> bool:
+    if not isinstance(layout_text, str) or not isinstance(manuscript_text, str):
+        return False
+    if layout_text == manuscript_text:
+        return True
+    if re.sub(r"[ \t]*\r?\n[ \t]*", " ", layout_text.strip()) == re.sub(
+        r"[ \t]*\r?\n[ \t]*", " ", manuscript_text.strip()
+    ):
+        return True
+    return layout_text.replace("\r\n", "\n").replace("\n", "") == manuscript_text.replace(
+        "\r\n", "\n"
+    ).replace("\n", "")
+
+
+def _dialogue_matches_manuscript(panel_dialogue, cut_dialogue) -> bool:
+    if not isinstance(panel_dialogue, list) or not isinstance(cut_dialogue, list):
+        return False
+    if len(panel_dialogue) != len(cut_dialogue):
+        return False
+    for p, c in zip(panel_dialogue, cut_dialogue):
+        if not isinstance(p, dict) or not isinstance(c, dict):
+            return False
+        if p.get("speaker", "") != c.get("speaker", ""):
+            return False
+        if p.get("type", "normal") != c.get("type", "normal"):
+            return False
+        if not _text_matches_manuscript(p.get("text", ""), c.get("text", "")):
+            return False
+        for key, value in c.items():
+            if key in _EDITORIAL_LAYOUT_KEYS or key in {"text", "speaker", "type"}:
+                continue
+            if p.get(key) != value:
+                return False
+        if set(p) - set(c) - _EDITORIAL_LAYOUT_KEYS:
+            return False
+    return True
 
 
 def build_layout_job(job_dir, layout_input, output_dir, font=None):
@@ -45,7 +106,7 @@ def build_layout_job(job_dir, layout_input, output_dir, font=None):
         raw = _owned(root, record["imported"]["image"])
         if (source.parent / panel["source_image"]).resolve() != raw:
             raise ValueError("Layout source must be the current imported raw: " + cut["id"])
-        if panel.get("dialogue", []) != cut.get("dialogue", []) or panel.get("description", "") != cut.get("description", ""):
+        if not _dialogue_matches_manuscript(panel.get("dialogue", []), cut.get("dialogue", [])) or panel.get("description", "") != cut.get("description", ""):
             raise ValueError("Layout dialogue/description differs from current manuscript: " + cut["id"])
 
     destination = Path(output_dir).resolve()

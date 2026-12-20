@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Production workflow: real-file import, provenance, revisions and artifact checks."""
 import json
 from pathlib import Path

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Allocate measured dialogue bands separately from artwork, without shrinking type.
 
 Role/link annotations remain editorial input. This module only packs the actual

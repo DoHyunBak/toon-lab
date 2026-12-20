@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Multi-backend image generation adapters (cloud APIs, local servers, local CLI, manual).
 
 All network and subprocess calls are strictly opt-in and never happen at import time.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Prepare a local cut manifest and native Comicalizer batches of at most two pages.
 
 No story generation or browser automation is performed. Comicalizer's public

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Deterministic semantic layout planning; no inferred story or automatic art score.
 
 Editorial profile values are project defaults, not universal aesthetic laws.

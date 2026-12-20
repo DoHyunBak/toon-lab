@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Synthetic pixel roundtrip, negative controls and immutable input files."""
 import contextlib
 import hashlib

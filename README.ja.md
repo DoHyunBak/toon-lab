@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-画像生成AIとPythonで縦スクロールのウェブトゥーンを制作するツールです。エージェントに接続された画像生成ツール（GPT系の画像生成ツールなど）でコマの原画を作り、ローカルのPythonコードで韓国語の文字入れ、吹き出し、コマ配置、縦長PNGの組み立てを行います。
+画像生成AIとPythonで縦スクロールのウェブトゥーンを制作するツールです。Gemini（Nano Bananaなど）、GPT/Codexの画像ツール、Claude+MCP、任意のクラウドAPI、ローカルモデルなど接続されたツールで文字のない原画を作り、ローカルのPythonコードで韓国語の文字入れ、B/C実測吹き出し、意味ベースのコマ配置、モバイル`390px`プレビュー、縦長PNGの組み立てを行います。
 
 ローカルGPUは不要です。このリポジトリのPythonコード自体が画像生成モデルを実行するわけではありません。エージェントには画像の生成・閲覧、ローカルファイルの保存、コマンド実行の機能が必要です。
 
@@ -32,11 +32,13 @@ cd toon-lab
 自分の物語を使う場合は原稿を貼り付けるか、ファイルパスを伝えてください。アイデアから始める場合の例です。
 
 ```text
-雨の日に野良猫が傘の下に入る短い物語を、縦スクロールの4コマにしてください。
-まず1コマで画風を確認し、残りのコマを作って韓国語の台詞を入れてください。
+AGENTS.mdとtoon-productionスキルを読み、次のアイデアを縦スクロールの4コマにしてください。
+「雨の日に野良猫が傘の下に入る短い物語」
+まず1コマで画風と余白を確認してから残りを順次生成し、
+layout-planとbuild-layoutで韓国語の文字入れ・390pxモバイルQA・修正反復まで行ってください。
 ```
 
-エージェントがPython環境とPretendardを準備し、原画に韓国語の吹き出しを重ねて組み立てます。接続済みの画像ツールを使う場合、追加のAPIキーは不要です。
+エージェントがPython環境とPretendardを準備し、文字のない原画に実測済みの韓国語吹き出しを重ね、モバイル確認と組み立てを行います。接続済みの画像ツールを使う場合、追加のAPIキーは不要です。2つのワークフロースキルを `.agents/skills/` に登録するには `python -m src skills --install` を実行してください。
 
 ### 3. 結果を開く
 
@@ -84,7 +86,7 @@ python3 -m venv .venv
 
 フォント準備ツールは公式PretendardファイルとOFL通知を取得し、ハッシュを確認します。終了後に `workspace/06_output_webtoon/demo/full_strip.png` を開いてください。デモはサンプル原稿と合成された仮画像を使用します。
 
-Pythonやフォントの準備状況は、仮想環境のPythonで `-m src doctor`（または `-m src.factory doctor`）を実行して確認できます。統合CLIは `python -m src --help`（`init`、`setup-fonts --check`、`prepare`、`next`、`import`、`build`、`package`、`compress`、`release`）で利用でき、`pip install -e .` でローカルインストールすると `toon-lab` コマンドも使えます。[フォント案内](docs/public/FONTS.md)と[トラブルシューティング](docs/public/TROUBLESHOOTING.md)も参照してください。
+Pythonやフォントの準備状況は、仮想環境のPythonで `-m src doctor`（または `-m src.factory doctor`）を実行して確認できます。統合CLIは `python -m src --help`（`init`、`hash-file`、`setup-fonts --check`、`providers`、`prepare`、`adopt-workflow`、`next`、`import`、`measure-balloon`、`layout-plan`、`build-layout`、`build`、`review`、`package`、`compress`、`skills`、`release`）で利用でき、`pip install -e .` でローカルインストールすると `toon-lab` コマンドも使えます。[フォント案内](docs/public/FONTS.md)と[トラブルシューティング](docs/public/TROUBLESHOOTING.md)も参照してください。
 
 ## 制作の流れ
 
@@ -132,8 +134,8 @@ Pythonやフォントの準備状況は、仮想環境のPythonで `-m src docto
 公開版には制作コード、文書、テスト、汎用JSON例と上記の抜粋画像1枚が含まれます。ソフトウェアのMITライセンスは抜粋画像には適用されません。作業原稿、他の原画、制作記録、モデルの重み、フォント本体、認証情報は利用者のローカル作業領域で管理してください。管理者が制御するローカル環境で使用し、ローカルのファイル処理機能をインターネットへ直接公開しないでください。
 
 - [ソース公開手順](docs/public/RELEASING.md)
-- [セキュリティ方針・脆弱性の報告](SECURITY.md)
-- [MITライセンス](LICENSE)と[第三者通知](THIRD_PARTY_NOTICES.md)
+- [セキュリティ方針・脆弱性の報告](SECURITY.md)（GitHub Secret Scanning と Push Protection の有効化を推奨）
+- [MITライセンス](LICENSE)・[通知要約](NOTICE.md)・[第三者通知](THIRD_PARTY_NOTICES.md)
 - [ライセンス適用範囲](docs/public/LICENSE_SCOPE.md)
 
 ## 利用指針と禁止事項

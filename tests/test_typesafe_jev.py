@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """TypeSafe contract regressions; all service traffic is mocked."""
 import base64
 import copy

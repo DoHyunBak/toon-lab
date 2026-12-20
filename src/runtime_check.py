@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Local production readiness checks; never start services or call image models."""
 from __future__ import annotations
 

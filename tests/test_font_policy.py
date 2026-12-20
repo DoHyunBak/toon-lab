@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Reject unlicensed overrides and preserve notices through actual delivery ZIPs."""
 import hashlib
 import io

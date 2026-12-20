@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Explicitly authorized own-episode1 inputs; operator records are not legal certification."""
 from __future__ import annotations
 

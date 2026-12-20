@@ -33,4 +33,7 @@ input/
 *.gguf
 *.onnx
 *.key
+*.pem
+*.sqlite3
+*.db
 *.png.compression.json

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pixel-only detection, negative controls and bounded RGB changes."""
 import io
 import random

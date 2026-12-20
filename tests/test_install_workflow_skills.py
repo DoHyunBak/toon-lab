@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Repository-local skill bootstrap must preserve existing work."""
 
 import io

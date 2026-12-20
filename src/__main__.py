@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Allow running the unified CLI via `python -m src <command>`."""
 from .cli import main
 

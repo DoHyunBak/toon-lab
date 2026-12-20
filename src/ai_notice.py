@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Local typography and notice-first review packages; never grant release approval."""
 from __future__ import annotations
 

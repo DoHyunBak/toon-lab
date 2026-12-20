@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Optionally copy this repository's two workflow skills into .agents/skills.
 
 The default/--check mode only reads files. --install copies the two known

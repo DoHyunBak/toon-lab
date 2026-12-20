@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Scoped, evidence-bound Jev legal-risk QA; never a legal clearance certificate.
 
 Research and factual/evidence summaries are supplied by the operator. Raw local

@@ -1,8 +1,8 @@
 # toon_lab
 
-[English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+[English](README.md) · [한국어](README.ko.md) · [일본어](README.ja.md)
 
-이미지를 생성할 수 있는 생성형 AI와 Python으로 세로 스크롤 웹툰을 만드는 제작 도구입니다. GPT 계열의 이미지 생성 도구 등으로 컷 원화를 만들고, 로컬 Python 코드로 한글 식자·말풍선 배치·세로 PNG 조립을 처리합니다. 이미지 생성·보기와 로컬 파일 저장·명령 실행이 가능한 AI 에이전트가 이 과정을 진행합니다.
+이미지를 생성할 수 있는 생성형 AI와 Python으로 세로 스크롤 웹툰을 만드는 제작 도구입니다. Gemini(Nano Banana 등), GPT/Codex 이미지 도구, Claude+MCP, 선택형 클라우드 API, 로컬 모델 등 연결된 도구로 글자 없는 컷 원화를 만들고, 로컬 Python 코드로 한글 식자·B/C 실측 말풍선·의미 배치·모바일 `390px` 정지 화면 미리보기·세로 PNG 조립을 처리합니다. 이미지 생성·보기와 로컬 파일 저장·명령 실행이 가능한 AI 에이전트가 이 과정을 진행합니다.
 
 별도 로컬 GPU는 필요하지 않습니다. 이미지 생성은 에이전트에 연결된 도구가 담당하며, 이 저장소의 Python 코드가 자체적으로 이미지 생성 모델을 실행하는 것은 아닙니다.
 
@@ -31,11 +31,13 @@ cd toon-lab
 내 이야기로 만들려면 원고를 채팅에 붙이거나 파일 경로를 알려주세요. 아이디어로 시작할 때는 아래 예시처럼 소재와 컷 수를 적으면 됩니다.
 
 ```text
-비 오는 날, 길고양이가 우산 아래로 들어오는 짧은 이야기를 4컷 세로 웹툰으로 만들어줘.
-먼저 한 컷으로 그림체를 확인한 다음, 나머지 컷을 만들고 한글 대사를 넣어줘.
+이 폴더의 AGENTS.md와 toon-production 스킬을 읽고, 아래 아이디어를 4컷 세로 웹툰으로 만들어줘.
+"비 오는 날, 길고양이가 우산 아래로 들어오는 짧은 이야기"
+먼저 1컷으로 그림체와 여백을 확인한 다음 나머지 컷을 순차 생성하고,
+layout-plan과 build-layout으로 한글 식자·모바일 390px QA·수정 반복까지 해줘.
 ```
 
-에이전트가 Python 환경과 Pretendard를 준비하고, 원화에 한글 말풍선을 올려 조립합니다. 이미 연결된 이미지 도구를 쓰는 경우 추가 API 키는 필요 없습니다.
+에이전트가 Python 환경과 Pretendard를 준비하고, 글자 없는 원화에 실측 한글 말풍선을 올려 모바일 검수 후 조립합니다. 이미 연결된 이미지 도구를 쓰는 경우 추가 API 키는 필요 없습니다. 두 워크플로 스킬을 `.agents/skills/`에 등록하려면 `python -m src skills --install`을 실행하세요.
 
 ### 3. 결과 열기
 
@@ -85,7 +87,7 @@ python3 -m venv .venv
 
 폰트 설치 도구는 공식 Pretendard 파일과 OFL 고지를 내려받아 해시를 확인합니다. 데모가 끝나면 `workspace/06_output_webtoon/demo/full_strip.png`를 여세요. 데모는 예제 원고와 합성 컷을 사용합니다.
 
-Python이나 폰트가 인식되지 않으면 가상 환경의 Python으로 `-m src doctor`(또는 `-m src.factory doctor`)를 실행해 어느 단계가 빠졌는지 확인하세요. 통합 CLI는 `python -m src --help`(`init`, `setup-fonts --check`, `prepare`, `next`, `import`, `build`, `package`, `compress`, `release`)로 사용할 수 있으며, `pip install -e .`로 설치하면 `toon-lab` 명령으로도 실행할 수 있습니다. [폰트 설치 안내](docs/public/FONTS.md)와 [문제 해결](docs/public/TROUBLESHOOTING.md)도 볼 수 있습니다.
+Python이나 폰트가 인식되지 않으면 가상 환경의 Python으로 `-m src doctor`(또는 `-m src.factory doctor`)를 실행해 어느 단계가 빠졌는지 확인하세요. 통합 CLI는 `python -m src --help`(`init`, `hash-file`, `setup-fonts --check`, `providers`, `prepare`, `adopt-workflow`, `next`, `import`, `measure-balloon`, `layout-plan`, `build-layout`, `build`, `review`, `package`, `compress`, `skills`, `release`)로 사용할 수 있으며, `pip install -e .`로 설치하면 `toon-lab` 명령으로도 실행할 수 있습니다. [폰트 설치 안내](docs/public/FONTS.md)와 [문제 해결](docs/public/TROUBLESHOOTING.md)도 볼 수 있습니다.
 
 ## 제작 흐름
 
@@ -133,8 +135,8 @@ Python이나 폰트가 인식되지 않으면 가상 환경의 Python으로 `-m 
 공개본에는 제작 코드, 문서, 테스트, 범용 JSON 예제와 위 발췌 이미지 한 장이 들어갑니다. 소프트웨어의 MIT 라이선스는 발췌 이미지에 적용되지 않습니다. 작업 원고, 다른 컷 이미지, 제작 기록, 모델 가중치, 폰트 파일, 인증정보는 각자의 로컬 작업 공간에서 관리합니다. 이 도구는 운영자가 관리하는 로컬 환경에서 사용하세요. 로컬 파일 처리 기능을 인터넷에 직접 노출하면 외부 사용자가 접근할 수 있습니다.
 
 - [소스 공개 절차](docs/public/RELEASING.md)
-- [보안 정책과 취약점 제보](SECURITY.md)
-- [MIT 라이선스](LICENSE)와 [제3자 고지](THIRD_PARTY_NOTICES.md)
+- [보안 정책과 취약점 제보](SECURITY.md) (GitHub Secret Scanning 및 Push Protection 활성화 권장)
+- [MIT 라이선스](LICENSE), [고지 요약](NOTICE.md), [제3자 고지](THIRD_PARTY_NOTICES.md)
 - [라이선스 적용 범위](docs/public/LICENSE_SCOPE.md)
 
 ## 이용 지침 및 금지 행위

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Renderer contracts, not visual-quality scores."""
 import math
 import unittest

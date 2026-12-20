@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Mark a new RGB PNG delivery copy and verify its experimental provenance tag.
 
 This is identification, not copy prevention, signed C2PA or ownership proof.

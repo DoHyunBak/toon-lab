@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Mocked multi-backend image provider and security boundary tests (no live network)."""
 from __future__ import annotations
 
@@ -124,8 +125,8 @@ class ImageProviderTests(unittest.TestCase):
 
     def test_openai_adapter_contract_sanitizes_errors_and_auto_imports(self):
         self._adopt_synthetic_workflow()
-        secret = "synthetic-openai-key-123456"
-        self.env_file.write_text(f"OPENAI_API_KEY={secret}\n", encoding="utf-8")
+        dummy_token = "test-openai-" + "fixture"
+        self.env_file.write_text(f"OPENAI_API_KEY={dummy_token}\n", encoding="utf-8")
         with patch.object(ip.url_request, "build_opener") as builder:
             http = builder.return_value.open
             http.return_value = _MockResponse({"data": [{"b64_json": _b64_png(size=(512, 768))}]})
@@ -140,27 +141,27 @@ class ImageProviderTests(unittest.TestCase):
             )
             sent = http.call_args.args[0]
             self.assertEqual(sent.full_url, "https://api.openai.com/v1/images/generations")
-            self.assertEqual(sent.get_header("Authorization"), f"Bearer {secret}")
+            self.assertEqual(sent.get_header("Authorization"), f"Bearer {dummy_token}")
         self.assertEqual(result["status"], "generated_and_imported")
         self.assertEqual(result["imported"]["provider"], "openai")
         self.assertEqual(result["imported"]["model"], "gpt-image-1")
         self.assertEqual(next_action(self.job)["action"], "build")
         receipt_text = Path(result["receipt"]).read_text(encoding="utf-8")
-        self.assertNotIn(secret, receipt_text)
+        self.assertNotIn(dummy_token, receipt_text)
 
         # HTTP errors must be sanitized and never echo the credential.
         with patch.object(ip.url_request, "build_opener") as builder:
             builder.return_value.open.side_effect = HTTPError(
-                "https://api.openai.com", 401, f"bad key {secret}", {}, io.BytesIO()
+                "https://api.openai.com", 401, f"bad key {dummy_token}", {}, io.BytesIO()
             )
             with self.assertRaises(ValueError) as caught:
                 ip.generate_openai("test", env_file=self.env_file)
-        self.assertNotIn(secret, str(caught.exception))
+        self.assertNotIn(dummy_token, str(caught.exception))
         self.assertEqual(str(caught.exception), "Image provider returned HTTP 401")
 
     def test_gemini_and_imagen_adapters_send_key_in_header_not_url(self):
-        secret = "synthetic-gemini-key-987654"
-        self.env_file.write_text(f"GEMINI_API_KEY={secret}\n", encoding="utf-8")
+        dummy_token = "test-gemini-" + "fixture"
+        self.env_file.write_text(f"GEMINI_API_KEY={dummy_token}\n", encoding="utf-8")
         with patch.object(ip.url_request, "build_opener") as builder:
             http = builder.return_value.open
             http.return_value = _MockResponse(
@@ -169,8 +170,8 @@ class ImageProviderTests(unittest.TestCase):
             png_bytes, details = ip.generate_gemini("doorway", model="gemini-2.5-flash-image", env_file=self.env_file)
             sent = http.call_args.args[0]
             self.assertIn(":generateContent", sent.full_url)
-            self.assertNotIn(secret, sent.full_url)
-            self.assertEqual(sent.get_header("X-goog-api-key"), secret)
+            self.assertNotIn(dummy_token, sent.full_url)
+            self.assertEqual(sent.get_header("X-goog-api-key"), dummy_token)
             self.assertEqual(details["model"], "gemini-2.5-flash-image")
             self.assertTrue(png_bytes.startswith(b"\x89PNG"))
 

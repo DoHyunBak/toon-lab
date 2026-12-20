@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unified CLI, workspace scaffolding, offline font check, and review viewer tests."""
 from __future__ import annotations
 

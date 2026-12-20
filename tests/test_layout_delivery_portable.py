@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Portable synthetic layout -> notice integration, with no model/API calls.
 
 The workflow adoption is real control-flow validation of synthetic evidence,

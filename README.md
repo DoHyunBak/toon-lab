@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-Create vertical-scroll webtoons with a generative AI image tool and Python. An agent uses its connected image-generation tool, such as a GPT-based image tool, to create panel artwork. Local Python code handles Korean lettering, speech balloons, panel layout, and vertical PNG assembly.
+Create vertical-scroll webtoons with any image-capable AI model and Python. An agent uses its connected image-generation tool—such as Gemini (Nano Banana), GPT/Codex image tools, Claude with MCP, an opt-in cloud API, or a local model—to create text-free panel artwork. Local Python code handles Korean lettering, B/C-measured speech balloons, semantic panel layout, mobile `390px` viewport previews, and vertical PNG assembly.
 
 No local GPU is required. This repository does not run an image-generation model itself. The agent must be able to generate and inspect images, save files locally, and execute commands.
 
@@ -32,11 +32,13 @@ Tell me the path to the finished PNG.
 Paste your manuscript or provide its file path to use your own story. To start from an idea:
 
 ```text
-Make a four-panel vertical webtoon about a stray cat taking shelter under an umbrella.
-Create one panel first to check the style, then finish the remaining panels and add Korean dialogue.
+Read AGENTS.md and toon-production skill, then turn this idea into a 4-panel vertical webtoon:
+"A stray cat taking shelter under an umbrella on a rainy night."
+Create panel 1 first to check the style and negative space, then generate the rest sequentially.
+Add Korean lettering with layout-plan and build-layout, inspect 390px mobile viewports, and refine.
 ```
 
-The agent prepares Python and Pretendard, then adds Korean speech balloons to the artwork and assembles the result. No additional API key is needed when using an image tool already connected to the agent.
+The agent prepares Python and Pretendard, generates text-free art, applies measured Korean speech balloons, runs mobile QA, and assembles the result. No additional API key is needed when using an image tool already connected to the agent. To register the two workflow skills locally in `.agents/skills/`, run `python -m src skills --install`.
 
 ### 3. Open the result
 
@@ -84,7 +86,7 @@ python3 -m venv .venv
 
 The font setup tool downloads official Pretendard files and the OFL notice and verifies their hashes. After the demo, open `workspace/06_output_webtoon/demo/full_strip.png`. The demo uses a sample manuscript and synthetic placeholder artwork.
 
-For missing Python or font prerequisites, run `-m src doctor` (or `-m src.factory doctor`) with your virtual environment's Python. You can also run `python -m src --help` for the unified CLI (`init`, `setup-fonts --check`, `prepare`, `next`, `import`, `build`, `package`, `compress`, `release`), or install the package locally with `pip install -e .` to use the `toon-lab` command. See [fonts](docs/public/FONTS.md) and [troubleshooting](docs/public/TROUBLESHOOTING.md).
+For missing Python or font prerequisites, run `-m src doctor` (or `-m src.factory doctor`) with your virtual environment's Python. You can also run `python -m src --help` for the unified CLI (`init`, `hash-file`, `setup-fonts --check`, `providers`, `prepare`, `adopt-workflow`, `next`, `import`, `measure-balloon`, `layout-plan`, `build-layout`, `build`, `review`, `package`, `compress`, `skills`, `release`), or install the package locally with `pip install -e .` to use the `toon-lab` command. See [fonts](docs/public/FONTS.md) and [troubleshooting](docs/public/TROUBLESHOOTING.md).
 
 ## Production workflow
 
@@ -132,8 +134,8 @@ Research into other production repositories and writing/editing materials is doc
 The public release contains production code, documentation, tests, generic JSON examples, and the single showcase excerpt above. The software's MIT license does not cover that excerpt image. Manuscripts, other panel artwork, production records, model weights, font binaries, and credentials stay in the user's local workspace. Use the tool in an operator-controlled local environment; exposing local file-processing functions to the internet can allow outside access.
 
 - [Source release procedure](docs/public/RELEASING.md)
-- [Security policy and vulnerability reporting](SECURITY.md)
-- [MIT license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
+- [Security policy and vulnerability reporting](SECURITY.md) (recommended: enable GitHub Secret Scanning and Push Protection)
+- [MIT license](LICENSE), [notice summary](NOTICE.md), and [third-party notices](THIRD_PARTY_NOTICES.md)
 - [License scope](docs/public/LICENSE_SCOPE.md)
 
 ## Usage guidelines and prohibited uses

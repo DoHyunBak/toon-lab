@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Aspect-preserving vertical compositor with cuts kept whole in upload slices.
 
 Adapted from manga-studio/assemble_pages.py (assemble_page's Pillow compositing

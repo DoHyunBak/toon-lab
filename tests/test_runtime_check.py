@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Readiness verifies real glyphs, originals and disk writes, without model calls."""
 import hashlib
 import importlib

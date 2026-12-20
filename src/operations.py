@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Agent handoff actions and validated review submission for the local factory."""
 from __future__ import annotations
 

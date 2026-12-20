@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Experimental keyed pixel watermark for provenance, never DRM or an AI command.
 
 One luminance DCT coefficient per textured 8x8 block carries a repeated bit.

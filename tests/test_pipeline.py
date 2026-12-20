@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Outcome tests: no GPU, network, vendor execution or downloaded fonts."""
 from __future__ import annotations
 

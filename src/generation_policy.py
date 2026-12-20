@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Text-only generation input contract; output images and QA are separate uses."""
 from __future__ import annotations
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Authored, supersampled balloon contours and expressive type overlays.
 
 This draws lettering, not scene artwork. Body boxes are measured independently
@@ -126,7 +127,19 @@ def render_editorial(image, entries, *, font_path, font_size, min_font_size):
 
             measured = measure_balloon(text, font_path=chosen, font_size=size, variant=entry["balloon_variant"])
             if (body[2] - body[0], body[3] - body[1]) != (measured.width, measured.height):
-                raise BubbleLayoutError("Authored body differs from B/C measured dimensions")
+                _, _, w_norm, h_norm = _normalized(entry["box"], 4, "box")
+                bw, bh = body[2] - body[0], body[3] - body[1]
+                if (
+                    round(w_norm * w) == measured.width
+                    and round(h_norm * h) == measured.height
+                    and abs(bw - measured.width) <= 1
+                    and abs(bh - measured.height) <= 1
+                    and body[0] + measured.width <= w
+                    and body[1] + measured.height <= h
+                ):
+                    body = (body[0], body[1], body[0] + measured.width, body[1] + measured.height)
+                else:
+                    raise BubbleLayoutError("Authored body differs from B/C measured dimensions")
         ink = entry.get("ink", "#242126")
         if kind == "sfx":
             if "\n" in text:
@@ -175,19 +188,21 @@ def render_editorial(image, entries, *, font_path, font_size, min_font_size):
                 max(px for px, _ in points),
                 max(py for _, py in points),
             )
+            line_width = _finite_number(entry.get("line_width", 1.5), "line_width", lo=0.25, hi=20)
+            line = max(1, round(line_width * ss))
             if tip and kind == "thought":
                 cx = (body[0] + body[2]) / 2
                 cy = (body[1] + body[3]) / 2
                 angle = math.atan2((tip[1] - cy) / ((body[3] - body[1]) / 2), (tip[0] - cx) / ((body[2] - body[0]) / 2))
                 start = _ring(body, angle, "measured" if measured else kind)
-                for t, radius in ((0.36, 4.2), (0.66, 2.9), (0.91, 1.8)):
+                for t, radius in ((0.30, 8.0), (0.60, 5.8), (0.88, 3.8)):
                     x = start[0] + (tip[0] - start[0]) * t
                     y = start[1] + (tip[1] - start[1]) * t
                     draw.ellipse(
                         ((x - radius) * ss, (y - radius) * ss, (x + radius) * ss, (y + radius) * ss),
-                        fill="white",
+                        fill="#fffefa",
                         outline="#222222",
-                        width=round(1.1 * ss),
+                        width=max(line, round(2.2 * ss)),
                     )
                     foot = (
                         min(foot[0], x - radius),
@@ -195,8 +210,6 @@ def render_editorial(image, entries, *, font_path, font_size, min_font_size):
                         max(foot[2], x + radius),
                         max(foot[3], y + radius),
                     )
-            line_width = _finite_number(entry.get("line_width", 1.5), "line_width", lo=0.25, hi=20)
-            line = max(1, round(line_width * ss))
             scaled_points = [(round(px * ss), round(py * ss)) for px, py in points]
             draw.polygon(scaled_points, fill="#fffefa")
             draw.line(scaled_points + [scaled_points[0]], fill="#222222", width=line, joint="curve")

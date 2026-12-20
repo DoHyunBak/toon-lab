@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Apply a compiled layout plan to raw panel art and separate lettering layers."""
 from __future__ import annotations
 

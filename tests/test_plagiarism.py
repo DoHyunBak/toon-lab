@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Scoped Jev screening workflow; all model responses here are synthetic fixtures."""
 import hashlib
 import json

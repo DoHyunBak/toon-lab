@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Source-only export security contracts, using isolated synthetic files only."""
 import hashlib
 import json

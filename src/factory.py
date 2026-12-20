@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Prepare imagegen briefs, import finished art, and letter/build a local episode.
 
 Image generation is performed by the assistant's imagegen tool, never by this CLI.
@@ -252,9 +253,21 @@ def prepare_job(episode_path, job_dir, characters_path=None, *, reference_ids=No
                           "No lettering, text, speech balloons, captions, signatures, logos or watermarks.",
                           "Korean dialogue will be added locally after rendering. Keep the planned balloon regions uncluttered."])
             if cut["dialogue"]:
-                lines.append("Planned lettering regions (do not draw balloons): " + json.dumps(
-                    [{key: value for key, value in bubble.items() if key in {"box", "position", "tail"}}
-                     for bubble in cut["dialogue"]], ensure_ascii=False))
+                positions = list(dict.fromkeys(
+                    bubble["position"] for bubble in cut["dialogue"]
+                    if isinstance(bubble.get("position"), str) and bubble["position"] != "auto"
+                ))
+                if positions:
+                    lines.append(
+                        "Keep calm, uncluttered negative space for post-production Korean lettering around: "
+                        + ", ".join(positions)
+                        + ". Do NOT draw any text, boxes, borders, or empty speech bubbles in the artwork."
+                    )
+                else:
+                    lines.append(
+                        "Keep the planned lettering areas calm and uncluttered. "
+                        "Do NOT draw any text, boxes, borders, or empty speech bubbles in the artwork."
+                    )
             prompt_file = f"prompts/{cut['id']}.txt"
             (stage / prompt_file).write_text("\n".join(lines) + "\n", encoding="utf-8")
             records.append({"id": cut["id"], "prompt_file": prompt_file, "reference_images": references,

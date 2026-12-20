@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The released handoff must have valid skill entrypoints and no missing links."""
 import json
 from pathlib import Path

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unified local CLI for toon_lab (`python -m src` / `toon-lab`).
 
 Subcommands dispatch lazily so `doctor`, `init`, `setup-fonts`, `skills`, and
@@ -279,6 +280,97 @@ def _run_generate(argv: list[str]) -> int:
     return 0
 
 
+def _run_hash_file(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="toon-lab hash-file",
+        description="Print the lowercase SHA-256 hex digest of a local file",
+    )
+    parser.add_argument("path", type=Path, help="Local file path")
+    args = parser.parse_args(argv)
+    try:
+        target = args.path.resolve()
+        if not target.is_file():
+            raise FileNotFoundError(f"File not found: {target}")
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    except OSError as error:
+        parser.exit(2, f"hash-file failed: {error}\n")
+    print(json.dumps({"path": str(target), "sha256": digest}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _run_measure_balloon(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="toon-lab measure-balloon",
+        description="Measure exact pixel and normalized dimensions for an editorial balloon, narration, or SFX",
+    )
+    parser.add_argument("text", help="Korean dialogue text (use \\n for explicit line breaks)")
+    parser.add_argument("--type", dest="kind", choices=["normal", "thought", "shout", "narration", "sfx"], default="normal")
+    parser.add_argument("--variant", choices=["B", "C"], default="B")
+    parser.add_argument("--font-size", type=int)
+    parser.add_argument("--weight", choices=["regular", "bold"])
+    parser.add_argument("--font", type=Path)
+    parser.add_argument("--canvas-width", type=int, default=800)
+    parser.add_argument("--panel-height", type=int)
+    parser.add_argument("--angle", type=float, default=0)
+    parser.add_argument("--tracking", type=float, default=0)
+    parser.add_argument("--halo", type=float, default=1.0)
+    args = parser.parse_args(argv)
+    from .layout_scaffold import measure_dialogue_entry
+
+    try:
+        result = measure_dialogue_entry(
+            args.text.replace("\\n", "\n"),
+            kind=args.kind,
+            variant=args.variant,
+            font_size=args.font_size,
+            weight=args.weight,
+            font_path=args.font,
+            canvas_width=args.canvas_width,
+            panel_height=args.panel_height,
+            angle=args.angle,
+            tracking=args.tracking,
+            halo=args.halo,
+        )
+    except (OSError, ValueError) as error:
+        parser.exit(2, f"measure-balloon failed: {error}\n")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _run_layout_plan(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="toon-lab layout-plan",
+        description="Scaffold or refresh an editorial semantic layout JSON from an imported job",
+    )
+    parser.add_argument("job", type=Path, help="Factory job directory with all raw cuts imported")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output", type=Path, help="Write a fresh starter layout JSON (never overwrites)")
+    mode.add_argument("--update", type=Path, help="Refresh measurements & validate an existing layout JSON")
+    parser.add_argument("--canvas-width", type=int, default=800)
+    parser.add_argument("--font-size", type=int, default=32)
+    parser.add_argument("--variant", choices=["B", "C"], default="B")
+    parser.add_argument("--font", type=Path)
+    args = parser.parse_args(argv)
+    from .layout_scaffold import scaffold_layout_from_job, sync_layout_file
+
+    try:
+        if args.output is not None:
+            result = scaffold_layout_from_job(
+                args.job,
+                args.output,
+                canvas_width=args.canvas_width,
+                font_size=args.font_size,
+                default_variant=args.variant,
+                font_path=args.font,
+            )
+        else:
+            result = sync_layout_file(args.job, args.update, font_path=args.font)
+    except (OSError, ValueError, KeyError) as error:
+        parser.exit(2, f"layout-plan failed: {error}\n")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
 def _build_help_text() -> str:
     lines = [
         "usage: toon-lab <command> [args...]",
@@ -290,11 +382,14 @@ def _build_help_text() -> str:
         "  providers          Inspect configured cloud API and local image model backends",
         "  setup-fonts        " + TOOL_COMMANDS["setup-fonts"][1],
         "  init               Scaffold a fresh episode workspace (episode.json, templates)",
+        "  hash-file          Print lowercase SHA-256 hex digest of a local file",
         "  demo               " + TOOL_COMMANDS["demo"][1],
         "  skills             " + TOOL_COMMANDS["skills"][1],
         "",
         "Episode factory workflow:",
         "  generate           Generate a cut via cloud API or local image model (opt-in)",
+        "  measure-balloon    Measure exact B/C balloon, narration, or SFX pixel dimensions",
+        "  layout-plan        Scaffold or refresh an editorial semantic layout JSON",
     ]
     for name in (
         "prepare",
@@ -350,6 +445,12 @@ def main(argv: list[str] | None = None) -> int:
         return _run_providers(rest)
     if command == "generate":
         return _run_generate(rest)
+    if command == "hash-file":
+        return _run_hash_file(rest)
+    if command == "measure-balloon":
+        return _run_measure_balloon(rest)
+    if command == "layout-plan":
+        return _run_layout_plan(rest)
 
     if command in FACTORY_COMMANDS:
         from . import factory

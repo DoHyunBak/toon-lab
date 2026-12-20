@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Apply semantic layout JSON to existing artwork; no network/model calls.
 
 python tools/apply_layout_policy.py INPUT.json --output-dir OUTPUT [--font FONT.otf]

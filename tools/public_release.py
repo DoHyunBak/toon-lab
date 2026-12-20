@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Validate or export an explicit source-only release. No network or Git writes."""
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ SHOWCASE_SHA256 = "87914023d3b63fd0ac55101ddb3501c9cc559de2de1a1c462ee4600a054d5
 TEXT_SUFFIXES = {".py", ".ps1", ".md", ".txt", ".json", ".yml", ".yaml", ".toml", ".ini", ".cfg"}
 TEXT_NAMES = {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", ".env.example"}
 PUBLIC_ROOTS = {"src", "tests", "tools", "docs", ".github"}
-PUBLIC_ROOT_FILES = {"readme.md", "readme.ko.md", "readme.ja.md", "license", "notice", "third_party_notices.md", "security.md",
+PUBLIC_ROOT_FILES = {"readme.md", "readme.ko.md", "readme.ja.md", "license", "notice", "notice.md", "third_party_notices.md", "security.md",
                      "contributing.md", "open_source_release.md", "requirements.txt", "factory.ps1", "compress_png.py",
                      "pyproject.toml", "pytest.ini", ".gitignore", ".gitattributes", ".env.example", "agents.md"}
 PUBLIC_AGENT_GUIDE_SOURCE = "docs/public/REPO_AGENT_GUIDE.md"

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pixel-measured Korean lettering without cropping the source artwork.
 
 Balloon geometry adapted from ahmet360/manga-studio ``bubbles.py`` (MIT).

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Small, explicit TypeSafe HTTP adapter; no network activity at import time.
 
 Images are an experimental TypeSafe feature. These judgments compare supplied

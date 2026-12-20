@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Deterministic production controls; no model, network, or quality approvals."""
 import hashlib
 import json

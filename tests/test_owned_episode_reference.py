@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Synthetic control fixtures only: no image generation or real-art approval in these tests."""
 import hashlib
 import json

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Reviewed workflow adoption preserves real screening history and all pixel QA gates."""
 import hashlib
 import json

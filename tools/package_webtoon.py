@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Create a notice-first internal review copy; never publish or bypass work QA."""
 from __future__ import annotations
 

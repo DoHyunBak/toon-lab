@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Image-reference rejection and archival readback for text-only production."""
 import hashlib
 import json

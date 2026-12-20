@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Semantic contracts and rendering invariants; never an automatic aesthetic score."""
 import json
 from pathlib import Path

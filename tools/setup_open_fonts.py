@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Explicitly acquire pinned official Pretendard files; never run during rendering."""
 from __future__ import annotations
 

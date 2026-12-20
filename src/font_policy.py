@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Approved open fonts only; fingerprint actual bytes, never trust a filename.
 
 New typography defaults to Pretendard Medium (500), emphasis to Bold (700).

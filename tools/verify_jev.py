@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Explicit, bounded live API smoke test using locally drawn geometric fixtures only."""
 import argparse
 from datetime import datetime, timezone

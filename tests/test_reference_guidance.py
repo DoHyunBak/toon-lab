@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Reference identity, source preservation and explicit image-bound review."""
 import hashlib
 import json

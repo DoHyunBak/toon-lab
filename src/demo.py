@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Create ten clearly marked placeholder cuts and assemble them.
 
 These primitives exercise file handling and lettering only; they are not AI art.
