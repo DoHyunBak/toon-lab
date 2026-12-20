@@ -1,0 +1,142 @@
+{
+  "genre": "slice-of-life",
+  "name_ko": "일상·힐링",
+  "name_en": "Slice of Life",
+  "summary_ko": "담백한 펜선·매트 셀 채색·차분한 여백으로 늦은 밤 온기를 담는 3컷 스타터",
+  "summary_en": "Warm matte cel shading, gentle pen lines, and unhurried breathing room.",
+  "anti_ai_craft": true,
+  "style_guide": {
+    "baseline": "Anti-AI hand-drawn webtoon craft rules (mandatory):\n- Hand-inked Korean webtoon G-pen and Maru-pen linework with intentional line-weight variation (crisp darker outer contours, delicate hair/fabric lines, natural ink taper).\n- Flat 2-tone cel shading with crisp hard-edge shadow shapes and a matte paper-and-ink finish. NO glossy plastic skin, NO mushy airbrushed gradients, NO 3D-render doll glaze.\n- Natural, slightly asymmetric human proportions and candid mid-motion expressions with clean simple ink eyes (single crisp highlight dot; NO kaleidoscopic jeweled anime-doll irises).\n- Clean architectural perspective line hierarchy with flat color fills and simplified distant silhouettes. NO gibberish signboards, NO unreadable street posters, NO messy photo-bokeh spam, NO gratuitous floating sparkles or lens flares.\n- Strictly NO AI-drawn text, letters, numbers, speech bubbles, captions, sound effects, comic panel borders, watermarks, or signatures.",
+    "genre_style": "Korean everyday slice-of-life digital manhwa drawn with relaxed charcoal-brown G-pen ink lines, matte flat 2-tone cel shading, muted warm-oatmeal and slate-blue palette, candid unpolished silhouettes, hand-drawn laundry-shop and street perspective lines with zero plastic shine or bokeh spam."
+  },
+  "layout_profile": {
+    "canvas_width": 800,
+    "width_ratios": {
+      "card": 1,
+      "establish": 1,
+      "wide": 1,
+      "action": 0.95,
+      "reaction": 0.88,
+      "emotion": 0.86,
+      "insert": 0.74,
+      "impact": 0.82,
+      "relationship": 0.96,
+      "reveal": 1
+    },
+    "gap_viewport_ratios": {
+      "continuous": 0.042,
+      "beat": 0.068,
+      "scene_change": 0.18,
+      "memory_enter": 0.18,
+      "memory_exit": 0.18,
+      "ending": 0.1
+    },
+    "present_paper": "#ffffff",
+    "ending_edge_ratio": 0.09
+  },
+  "sfx_style": {
+    "font_size": 36,
+    "angle": -6,
+    "ink": "#2b303a",
+    "halo_ink": "#f7f5f0",
+    "halo": 3.0
+  },
+  "characters": {
+    "seoyeon": {
+      "description": "mid-20s Korean woman with messy low dark-brown ponytail (loose wisps near left cheek), natural rounded ink eyes, matte oversized oatmeal-cream knit cardigan over plain charcoal crew-neck tee, loose dark slate-grey slacks, worn white canvas sneakers, carrying a plain cream canvas tote bag",
+      "reference_images": []
+    }
+  },
+  "episode": {
+    "title": "늦은 밤 동네 세탁방",
+    "genre": "slice-of-life",
+    "anti_ai_craft": true,
+    "generation_input_mode": "text_only",
+    "cuts": [
+      {
+        "id": "cut_001",
+        "description": "조용한 늦은 밤 동네 코인 세탁방 안. 서연이 회전하는 건조기 앞 플라스틱 의자에 앉아 조용히 기다린다. 화면 상단은 차분한 민트-화이트 타일 벽과 형광등 아래 여백으로 비워 둔다.",
+        "prompt": "Inside a quiet late-night neighborhood Korean coin laundromat with clean flat tiled walls, blank unlabeled front-loading dryers (no text, no stickers, no numbers), and simple matte plastic chairs. Seoyeon sits resting her chin slightly near the dryers, calm candid posture, flat warm overhead lighting against cool blue glass window night reflections. Keep the top 30 percent calm flat tiled wall for lettering.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "MLS",
+          "angle": "eye-level",
+          "lens": "35mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "seoyeon"
+        ],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "자정 무렵, 텅 빈 세탁방.",
+            "type": "narration",
+            "position": "top-left"
+          },
+          {
+            "speaker": "seoyeon",
+            "text": "오늘 하루도\n어떻게든 끝났네.",
+            "type": "normal",
+            "position": "top-right"
+          }
+        ]
+      },
+      {
+        "id": "cut_002",
+        "description": "막 꺼낸 따뜻한 흰 수건을 양 볼에 살짝 대고 지친 듯 안도하며 눈을 감고 미소 짓는 서연의 근접 컷. 오른쪽 상단은 밋밋한 세탁기 상단 벽면으로 차분히 비워 둔다.",
+        "prompt": "Warm intimate medium close-up of Seoyeon gently pressing a freshly dried folded plain white cotton towel against both cheeks, eyes closed in a soft relieved tired smile, matte flat cel shadows under chin and cardigan folds. Keep the upper-right corner plain matte pale-grey wall for a thought balloon.",
+        "render_size": [
+          1024,
+          1024
+        ],
+        "camera": {
+          "shot": "MCU",
+          "angle": "eye-level",
+          "lens": "50mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "seoyeon"
+        ],
+        "dialogue": [
+          {
+            "speaker": "seoyeon",
+            "text": "음... 이 냄새가\n제일 좋다.",
+            "type": "thought",
+            "position": "top-right"
+          }
+        ]
+      },
+      {
+        "id": "cut_003",
+        "description": "새벽빛 푸른 조용한 골목길을 서연이 수건을 담은 크림색 에코백을 안고 집으로 걸어가는 뒷모습 원경 컷. 상단은 차분한 새벽 하늘 여백, 하단은 평탄한 골목 길로 열어 둔다.",
+        "prompt": "Quiet dawn-blue Korean residential alley drawn with clean simplified architectural ink lines and matte slate fills, zero shop signs or text. Seoyeon walks calmly away holding her full cream canvas tote bag against her chest, warm pale porch light tinting one side of her cardigan. Leave the top 35 percent open cool blue sky and the bottom pavement uncluttered for a gentle fade-out.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "LS",
+          "angle": "slight high angle",
+          "lens": "35mm",
+          "position": "three-quarter back"
+        },
+        "characters": [
+          "seoyeon"
+        ],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "내일도, 따뜻하게 시작하면 돼.",
+            "type": "narration",
+            "position": "top"
+          }
+        ]
+      }
+    ]
+  }
+}

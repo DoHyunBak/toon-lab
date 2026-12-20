@@ -1,0 +1,136 @@
+{
+  "genre": "action-fantasy",
+  "name_ko": "액션·판타지",
+  "name_en": "Action / Fantasy",
+  "summary_ko": "강약 먹선·집중선·흑백 명암 대비와 타격감 효과음을 살린 3컷 역동 스타터",
+  "summary_en": "Bold ink silhouettes, crisp slash arcs, and manga speed lines with zero 3D glow slop.",
+  "anti_ai_craft": true,
+  "style_guide": {
+    "baseline": "Anti-AI hand-drawn webtoon craft rules (mandatory):\n- Hand-inked Korean webtoon G-pen and Maru-pen linework with intentional line-weight variation (crisp darker outer contours, delicate hair/fabric lines, natural ink taper).\n- Flat 2-tone cel shading with crisp hard-edge shadow shapes and a matte paper-and-ink finish. NO glossy plastic skin, NO mushy airbrushed gradients, NO 3D-render doll glaze.\n- Natural, slightly asymmetric human proportions and candid mid-motion expressions with clean simple ink eyes (single crisp highlight dot; NO kaleidoscopic jeweled anime-doll irises).\n- Clean architectural perspective line hierarchy with flat color fills and simplified distant silhouettes. NO gibberish signboards, NO unreadable street posters, NO messy photo-bokeh spam, NO gratuitous floating sparkles or lens flares.\n- Strictly NO AI-drawn text, letters, numbers, speech bubbles, captions, sound effects, comic panel borders, watermarks, or signatures.",
+    "genre_style": "Dynamic Korean action-fantasy webtoon inked with confident thick-and-thin black brush-pen contours, high-contrast flat 2-tone cel shading, crisp stark-white ink slash arcs and clean hand-drawn black motion speed lines, restrained slate-indigo twilight palette punctuated by sharp desaturated violet rift shapes and brushed steel. NO garish neon beam clutter, NO muddy volumetric smoke, NO 3D-game armor gloss."
+  },
+  "layout_profile": {
+    "canvas_width": 800,
+    "width_ratios": {
+      "card": 1,
+      "establish": 1,
+      "wide": 1,
+      "action": 1,
+      "reaction": 0.86,
+      "emotion": 0.86,
+      "insert": 0.74,
+      "impact": 0.9,
+      "relationship": 0.96,
+      "reveal": 1
+    },
+    "gap_viewport_ratios": {
+      "continuous": 0.028,
+      "beat": 0.055,
+      "scene_change": 0.18,
+      "memory_enter": 0.18,
+      "memory_exit": 0.18,
+      "ending": 0.1
+    },
+    "present_paper": "#f7f7f9",
+    "ending_edge_ratio": 0.06
+  },
+  "sfx_style": {
+    "font_size": 50,
+    "angle": -11,
+    "ink": "#f9f8fc",
+    "halo_ink": "#181523",
+    "halo": 4.0
+  },
+  "characters": {
+    "kael": {
+      "description": "early-20s Korean male hunter with windswept short jet-black hair, sharp calm dark ink eyes, matte slate-black knee-length coat over plain dark-grey high-neck top, simple matte brown leather waist belt, dark cargo trousers, plain dark laced combat boots, wielding ONE clean unadorned brushed-steel straight longsword",
+      "reference_images": []
+    }
+  },
+  "episode": {
+    "title": "균열 위의 마지막 검",
+    "genre": "action-fantasy",
+    "anti_ai_craft": true,
+    "generation_input_mode": "text_only",
+    "cuts": [
+      {
+        "id": "cut_001",
+        "description": "해 질 녘 콘크리트 옥상 난간 앞에 선 카엘. 먼 밤하늘에 날카롭고 기하학적인 보라빛 균열 하나가 세로로 벌어져 있다. 화면 상단은 차분한 짙은 남보라 하늘로 비워 둔다.",
+        "prompt": "Wide establishing shot on a clean flat concrete Seoul rooftop edge at twilight (plain steel railing, simplified distant city blocks, zero signs). Kael stands in sharp silhouette-lit three-quarter back view on the lower-left facing a stark angular vertical dark-violet geometric sky rift on the mid-right, coat hem catching the wind. Matte ink-heavy cel tones. Keep the upper sky uncluttered for narration.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "LS",
+          "angle": "low-angle",
+          "lens": "24mm",
+          "position": "three-quarter back"
+        },
+        "characters": [
+          "kael"
+        ],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "균열이 닫히기까지, 단 한 번의 베기.",
+            "type": "narration",
+            "position": "top-left"
+          }
+        ]
+      },
+      {
+        "id": "cut_002",
+        "description": "카엘이 평범한 강철 장검을 힘차게 뽑는 순간의 사선 타격 근접 컷. 흑백 집중선과 날카로운 흰색 검기 궤적이 대각선을 가른다. 왼쪽 위는 효과음 공간으로 비워 둔다.",
+        "prompt": "High-impact diagonal close-up of Kael drawing his plain brushed-steel longsword across the frame: clean black-and-white hand-inked kinetic speed lines, one crisp razor-white ink crescent glint along the blade edge, sharp determination in his simple dark ink eyes, crisp 5-finger grip on the leather hilt. Keep the upper-left wedge clear dark slate-indigo for a bold Korean SFX.",
+        "render_size": [
+          1024,
+          1024
+        ],
+        "camera": {
+          "shot": "CU",
+          "angle": "low-angle",
+          "lens": "50mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "kael"
+        ],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "서걱!",
+            "type": "sfx",
+            "position": "top-left"
+          }
+        ]
+      },
+      {
+        "id": "cut_003",
+        "description": "기울어진 사선 구도로 공중에서 보라빛 균열을 단숨에 갈라 버리는 카엘의 액션 컷. 선명한 흰색 잉크 궤적과 검정 먹선 파편만 남긴다. 상단 오른쪽은 외침 말풍선 공간으로 비워 둔다.",
+        "prompt": "Dynamic Dutch-angle action panel: Kael leaps forward in mid-air delivering a clean diagonal slash directly through the angular violet sky rift, one stark crisp white ink slash ribbon slicing across dark indigo sky, angular black ink debris chips (no blurry smoke clouds, no glowing fog). Keep the upper-right dark indigo corner calm for a shout balloon.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "MLS",
+          "angle": "low-angle",
+          "lens": "24mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "kael"
+        ],
+        "dialogue": [
+          {
+            "speaker": "kael",
+            "text": "열려라—!",
+            "type": "shout",
+            "position": "top-right"
+          }
+        ]
+      }
+    ]
+  }
+}

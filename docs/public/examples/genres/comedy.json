@@ -1,0 +1,134 @@
+{
+  "genre": "comedy",
+  "name_ko": "개그·코미디",
+  "name_en": "Comedy",
+  "summary_ko": "경쾌한 굵은 외곽선·수작업 반짝선·과장된 데포르메와 집중선으로 반전 템포를 살린 3컷 스타터",
+  "summary_en": "Punchy cartoon outlines, crisp comic shine/wiggle lines, and deadpan timing.",
+  "anti_ai_craft": true,
+  "style_guide": {
+    "baseline": "Anti-AI hand-drawn webtoon craft rules (mandatory):\n- Hand-inked Korean webtoon G-pen and Maru-pen linework with intentional line-weight variation (crisp darker outer contours, delicate hair/fabric lines, natural ink taper).\n- Flat 2-tone cel shading with crisp hard-edge shadow shapes and a matte paper-and-ink finish. NO glossy plastic skin, NO mushy airbrushed gradients, NO 3D-render doll glaze.\n- Natural, slightly asymmetric human proportions and candid mid-motion expressions with clean simple ink eyes (single crisp highlight dot; NO kaleidoscopic jeweled anime-doll irises).\n- Clean architectural perspective line hierarchy with flat color fills and simplified distant silhouettes. NO gibberish signboards, NO unreadable street posters, NO messy photo-bokeh spam, NO gratuitous floating sparkles or lens flares.\n- Strictly NO AI-drawn text, letters, numbers, speech bubbles, captions, sound effects, comic panel borders, watermarks, or signatures.",
+    "genre_style": "Bright lively Korean gag/comedy webtoon drawn with punchy rounded black G-pen outlines, flat vibrant matte 2-tone cel colors, expressive simplified cartoon exaggeration, crisp hand-drawn comic shine lines, wiggly aroma lines, and bold black radial speed lines. Clean flat kitchen background. Strictly NO realistic lighting, NO glossy skin, NO text or food-box logos."
+  },
+  "layout_profile": {
+    "canvas_width": 800,
+    "width_ratios": {
+      "card": 1,
+      "establish": 1,
+      "wide": 1,
+      "action": 0.95,
+      "reaction": 0.84,
+      "emotion": 0.86,
+      "insert": 0.74,
+      "impact": 0.96,
+      "relationship": 0.96,
+      "reveal": 1
+    },
+    "gap_viewport_ratios": {
+      "continuous": 0.032,
+      "beat": 0.06,
+      "scene_change": 0.18,
+      "memory_enter": 0.18,
+      "memory_exit": 0.18,
+      "ending": 0.1
+    },
+    "present_paper": "#ffffff",
+    "ending_edge_ratio": 0.05
+  },
+  "sfx_style": {
+    "font_size": 42,
+    "angle": -9,
+    "ink": "#ff6a26",
+    "halo_ink": "#fffdf7",
+    "halo": 3.5
+  },
+  "characters": {
+    "minsu": {
+      "description": "early-20s Korean guy with lively spiky dark-brown hair, expressive thick eyebrows, simple energetic ink eyes, matte forest-green pullover hoodie (strings untied, clean front pocket), heather-grey sweatpants, comically dramatic earnest facial expressions",
+      "reference_images": []
+    }
+  },
+  "episode": {
+    "title": "다이어트는 내일부터",
+    "genre": "comedy",
+    "anti_ai_craft": true,
+    "generation_input_mode": "text_only",
+    "cuts": [
+      {
+        "id": "cut_001",
+        "description": "밝은 주방 식탁 앞에서 아주 진지하고 비장한 영웅 포즈로 작은 흰색 샐러드 그릇을 치켜든 민수. 배경에 수작업 만화식 반짝선만 깔끔하게 그려진다. 상단 오른쪽은 대사 여백으로 비워 둔다.",
+        "prompt": "Clean bright Korean apartment kitchen drawn with crisp flat pastel tiles and simple wooden table (no labels, no magnets with text). Minsu strikes an absurdly heroic overly serious anime-parody pose holding up ONE tiny plain white bowl of green lettuce salad with both hands, minimal hand-drawn white-and-black ink shine bursts behind him. Keep the upper-right wall calm and bright cream for a speech balloon.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "MS",
+          "angle": "low-angle",
+          "lens": "35mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "minsu"
+        ],
+        "dialogue": [
+          {
+            "speaker": "minsu",
+            "text": "오늘부터 완벽한\n식단 관리 돌입이다.",
+            "type": "normal",
+            "position": "top-right"
+          }
+        ]
+      },
+      {
+        "id": "cut_002",
+        "description": "작은 샐러드 그릇 바로 옆 식탁 위로 바삭한 황금빛 치킨이 담긴 무지 배달 상자가 조용히 미끄러져 들어오는 코믹 정적 컷. 상자 위에 손으로 그린 꾸불꾸불한 향기 선이 올라온다. 왼쪽 위는 효과음 공간으로 비워 둔다.",
+        "prompt": "Deadpan comedic tight close-up on the clean pale wooden kitchen table: beside the tiny plain white bowl of lettuce salad on the left, an open plain unmarked kraft-yellow delivery box full of crispy golden fried chicken drumsticks (ZERO logos, ZERO text, ZERO stickers) slides in from the right edge with simple hand-drawn black squiggly warm aroma lines rising above it. Keep the upper-left bright wall plain for a Korean SFX.",
+        "render_size": [
+          1024,
+          1024
+        ],
+        "camera": {
+          "shot": "CU",
+          "angle": "eye-level",
+          "lens": "50mm",
+          "position": "front"
+        },
+        "characters": [],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "스르륵...",
+            "type": "sfx",
+            "position": "top-left"
+          }
+        ]
+      },
+      {
+        "id": "cut_003",
+        "description": "강렬한 흑백 방사선 집중선 속에서 감격의 눈물을 반짝이며 닭다리를 양손으로 격렬하게 베어 무는 민수의 과장 코믹 반전 컷. 상단 왼쪽은 외침 말풍선 공간으로 비워 둔다.",
+        "prompt": "Hilariously exaggerated Korean gag-webtoon climax panel: Minsu instantly abandons the salad and passionately chomps down on a crispy golden fried chicken drumstick held in both hands, comically sparkling determined eyes with dramatic cartoon sweat/tear drops, stark black-and-white hand-inked radial action lines bursting behind him. Keep the upper-left wedge clear pale cream for a bold shout balloon.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "MCU",
+          "angle": "low-angle",
+          "lens": "35mm",
+          "position": "front"
+        },
+        "characters": [
+          "minsu"
+        ],
+        "dialogue": [
+          {
+            "speaker": "minsu",
+            "text": "단백질 보충이야!!",
+            "type": "shout",
+            "position": "top-left"
+          }
+        ]
+      }
+    ]
+  }
+}

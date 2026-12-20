@@ -1,0 +1,147 @@
+{
+  "genre": "romance",
+  "name_ko": "로맨스",
+  "name_en": "Romance",
+  "summary_ko": "깨끗한 먹선·절제된 노을 팔레트·수작업 만화식 빗금 홍조로 설렘을 그리는 3컷 스타터",
+  "summary_en": "Crisp ink contours, soft dusk flat tones, and hand-hatched comic blush lines.",
+  "anti_ai_craft": true,
+  "style_guide": {
+    "baseline": "Anti-AI hand-drawn webtoon craft rules (mandatory):\n- Hand-inked Korean webtoon G-pen and Maru-pen linework with intentional line-weight variation (crisp darker outer contours, delicate hair/fabric lines, natural ink taper).\n- Flat 2-tone cel shading with crisp hard-edge shadow shapes and a matte paper-and-ink finish. NO glossy plastic skin, NO mushy airbrushed gradients, NO 3D-render doll glaze.\n- Natural, slightly asymmetric human proportions and candid mid-motion expressions with clean simple ink eyes (single crisp highlight dot; NO kaleidoscopic jeweled anime-doll irises).\n- Clean architectural perspective line hierarchy with flat color fills and simplified distant silhouettes. NO gibberish signboards, NO unreadable street posters, NO messy photo-bokeh spam, NO gratuitous floating sparkles or lens flares.\n- Strictly NO AI-drawn text, letters, numbers, speech bubbles, captions, sound effects, comic panel borders, watermarks, or signatures.",
+    "genre_style": "Modern Korean romance manhwa inked with fine expressive dark-sepia Maru-pen lines, crisp matte 2-tone cel shading, gentle late-afternoon apricot and dusty-indigo palette, delicate natural hair strands, simple honest eyes with a single ink catchlight, hand-drawn diagonal blush hatch marks when flustered. NO glossy lips, NO dreamy airbrush fog, NO floating glitter particles."
+  },
+  "layout_profile": {
+    "canvas_width": 800,
+    "width_ratios": {
+      "card": 1,
+      "establish": 1,
+      "wide": 1,
+      "action": 0.95,
+      "reaction": 0.86,
+      "emotion": 0.9,
+      "insert": 0.78,
+      "impact": 0.82,
+      "relationship": 0.96,
+      "reveal": 1
+    },
+    "gap_viewport_ratios": {
+      "continuous": 0.04,
+      "beat": 0.072,
+      "scene_change": 0.18,
+      "memory_enter": 0.18,
+      "memory_exit": 0.18,
+      "ending": 0.1
+    },
+    "present_paper": "#fffdfa",
+    "ending_edge_ratio": 0.08
+  },
+  "sfx_style": {
+    "font_size": 36,
+    "angle": -5,
+    "ink": "#5b3a47",
+    "halo_ink": "#fffaf5",
+    "halo": 3.0
+  },
+  "characters": {
+    "yujin": {
+      "description": "early-20s Korean female university student with straight black shoulder-length hair tucked neatly behind left ear, simple dark ink eyes, matte navy knit sweater vest over crisp white collared shirt, beige knee-length pleated skirt, dark brown loafers, plain tan shoulder bag",
+      "reference_images": []
+    },
+    "doheon": {
+      "description": "early-20s Korean male university student with neat short dark-brown hair parted naturally, gentle brow and simple calm ink eyes, matte charcoal zip-up jacket worn open over plain light-grey crew-neck tee, dark straight trousers, plain dark canvas sneakers",
+      "reference_images": []
+    }
+  },
+  "episode": {
+    "title": "버스 정류장의 이어폰 한 쪽",
+    "genre": "romance",
+    "anti_ai_craft": true,
+    "generation_input_mode": "text_only",
+    "cuts": [
+      {
+        "id": "cut_001",
+        "description": "해 질 녘 대학가 간이 버스 정류장 벤치. 유진과 도헌이 적당한 거리를 두고 나란히 앉아 버스를 기다린다. 상단은 맑고 차분한 살구빛-연남색 늦은 오후 하늘로 비워 둔다.",
+        "prompt": "Late-afternoon Korean campus bus stop wooden bench under a clean steel-and-glass shelter (zero ads, zero route text, zero numbers). Yujin sits on the left looking straight ahead; Doheon sits on the right slightly angled toward her with polite calm posture, clean separation gap between them. Crisp architectural perspective lines and matte apricot-dusk flat shadows. Keep the top 30 percent open calm dusk sky for lettering.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "MLS",
+          "angle": "eye-level",
+          "lens": "35mm",
+          "position": "front"
+        },
+        "characters": [
+          "yujin",
+          "doheon"
+        ],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "오후 여섯 시, 막차 전 정류장.",
+            "type": "narration",
+            "position": "top-left"
+          },
+          {
+            "speaker": "doheon",
+            "text": "심심하지 않아?",
+            "type": "normal",
+            "position": "top-right"
+          }
+        ]
+      },
+      {
+        "id": "cut_002",
+        "description": "나무 벤치 위, 도헌의 손이 흰색 유선 이어폰 한 쪽을 유진 쪽으로 조용히 내밀어 건네는 삽입 클로즈업 컷. 왼쪽 위는 밋밋한 벤치 목재/아스팔트 여백으로 비워 둔다.",
+        "prompt": "Clean hand-inked close-up insert over the matte wooden bus stop bench: Doheon's right hand (charcoal jacket cuff visible) gently offers ONE classic white wired earphone earbud toward the left side of the frame, clean 5-finger anatomy, crisp flat cel shadow cast onto the pale wood grain. Keep the upper-left corner calm for a soft Korean SFX.",
+        "render_size": [
+          1024,
+          1024
+        ],
+        "camera": {
+          "shot": "CU",
+          "angle": "slight high angle",
+          "lens": "85mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "doheon"
+        ],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "스윽",
+            "type": "sfx",
+            "position": "top-left"
+          }
+        ]
+      },
+      {
+        "id": "cut_003",
+        "description": "살짝 놀라 곁눈질하는 유진의 감정 근접 컷. 수작업 만화식 가는 빗금 홍조가 뺨에 옅게 번지고 입가가 미세하게 올라간다. 오른쪽 상단은 차분한 노을 하늘 여백으로 비워 둔다.",
+        "prompt": "Off-center portrait close-up of Yujin glancing softly to the right with a small surprised tender smile, subtle hand-drawn diagonal ink blush hatch lines across her cheeks (matte paper feel, NO shiny airbrushed pink), hair gently shifted by evening breeze. Plain soft dusk sky and minimal shelter frame on the upper right for lettering.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "MCU",
+          "angle": "eye-level",
+          "lens": "85mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "yujin"
+        ],
+        "dialogue": [
+          {
+            "speaker": "yujin",
+            "text": "...이거, 내가 제일\n좋아하는 노래잖아.",
+            "type": "normal",
+            "position": "top-right"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -11,8 +11,11 @@ operator responsibilities and limits separately from the software license.
 
 ## Materials outside this release
 
-The [webtoon showcase excerpt](examples/webtoon-preview.png) is included for
-demonstration. The software's MIT license does not grant rights to that artwork.
+The [webtoon showcase excerpt](examples/webtoon-preview.png) and the six
+[genre showcase excerpts](examples/README.md) (`docs/public/examples/genre-*.png`)
+are included for demonstration only. The software's MIT license does not grant
+rights to any of those showcase PNG images. (The JSON starter kits under
+`docs/public/examples/genres/` remain covered by the software MIT license.)
 
 The public release excludes private manuscripts, story and character settings,
 reference images, other generated artwork, production-specific scripts and records,

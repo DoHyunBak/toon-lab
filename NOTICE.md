@@ -28,9 +28,9 @@ see [docs/public/LICENSE_SCOPE.md](docs/public/LICENSE_SCOPE.md).
   - Font binaries are downloaded locally by `tools/setup_open_fonts.py` and SHA-256 verified with `OFL.txt`.
   - Redistributed delivery packages must retain `font_licenses.json` and `licenses/Pretendard-OFL.txt`. See [docs/public/FONTS.md](docs/public/FONTS.md).
 
-## Showcase Image (Outside Software MIT License)
+## Showcase Images (Outside Software MIT License)
 
-- **`docs/public/examples/webtoon-preview.png`** — demonstration excerpt only; excluded from the repository software MIT license. Do not reuse or redistribute it as MIT-licensed artwork. See [docs/public/LICENSE_SCOPE.md](docs/public/LICENSE_SCOPE.md).
+- **`docs/public/examples/webtoon-preview.png`** and **`docs/public/examples/genre-*.png`** (`slice-of-life`, `romance`, `action-fantasy`, `mystery-thriller`, `sf-cyberpunk`, `comedy`) — demonstration excerpts only; excluded from the repository software MIT license. Do not reuse or redistribute those PNG images as MIT-licensed artwork. See [docs/public/examples/README.md](docs/public/examples/README.md) and [docs/public/LICENSE_SCOPE.md](docs/public/LICENSE_SCOPE.md).
 
 ## External Services, Local Model Runtimes, and User Materials (Not Bundled)
 

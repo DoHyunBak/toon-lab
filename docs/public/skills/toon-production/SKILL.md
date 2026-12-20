@@ -13,6 +13,7 @@ Claude+MCP, 클라우드 이미지 API(`openai`/`gemini`), 로컬 이미지 모�
 핵심 CLI는 `python -m src <command>`(가상환경 Python 권장, `pip install -e .` 시 `toon-lab`)입니다.
 상세 운영은 [에이전트 이미지 제작 절차](../../AGENT_IMAGE_WORKFLOW.md),
 [제작 운영](../../PRODUCTION_RUNBOOK.md), [식자·편집 기준](../../EDITORIAL_LETTERING_PLAYBOOK.md),
+[AI 티 줄이는 작화 가이드](../../ANTI_AI_ART_DIRECTION.md), [6개 장르 쇼케이스](../../examples/README.md),
 [이미지 백엔드 안내](../../IMAGE_PROVIDERS.md)를 따릅니다.
 
 ## Phase 0. 진입 분기와 환경·이미지 도구 판별
@@ -37,11 +38,15 @@ Claude+MCP, 클라우드 이미지 API(`openai`/`gemini`), 로컬 이미지 모�
    - 한 줄 목표와 컷당 전달 정보 하나를 정합니다.
    - 샷 크기·각도(원경 → 근접 반응 → 행동 → 감정 → 여운 원경 등)를 변주해 단조로운 나열을 피합니다.
    - 캐릭터별 **시각 불변 조건**(헤어 길이·가르마/귀 노출, 의상 색상·이너·신발·소품, 동물의 무늬·귀 모양·눈색)을
-     `characters.json`에 구체적으로 적습니다.
-   - 각 컷 `prompt`에 **화풍·조명 공통 문구**와 **글자·말풍선·테두리 금지 규칙**, **대사가 놓일 차분한 여백 위치**를
-     자연어로 넣습니다(원본 원고 대사 JSON은 프롬프트에 그대로 붙이지 않습니다).
+     `characters.json`에 구체적으로 적습니다. 좌우 비대칭 요소는 캐릭터 좌/우뿐 아니라 화면 기준(`viewer-left`/`viewer-right`)도 함께 명시합니다.
+   - 각 컷 `prompt`에 **화풍·조명 공통 문구**, **글자·말풍선·테두리·보케·플라스틱 광택 금지**, **대사가 놓일 차분한 여백 위치**를
+     자연어로 넣습니다(원본 원고 대사 JSON은 프롬프트에 그대로 붙이지 않습니다). `prepare`는 기본 `anti_ai_craft: true`로
+     [AI 티 줄이는 작화 기준](../../ANTI_AI_ART_DIRECTION.md)과 장르 스타일을 자동 주입합니다(`"anti_ai_craft": false`로만 해제).
 2. **작업 초기화와 권리 근거 연결:**
    ```sh
+   python -m src genres
+   python -m src init workspace/local/<ep> --genre <slice-of-life|romance|action-fantasy|mystery-thriller|sf-cyberpunk|comedy>
+   # 또는 직접 제목·컷 수·캐릭터 지정
    python -m src init workspace/local/<ep> --title "<제목>" --cuts <N> --character "id=<고정 외형 설명>"
    python -m src hash-file workspace/local/<ep>/evidence.md
    python -m src prepare workspace/local/<ep>/episode.json --output-dir workspace/local/<ep>/job --characters workspace/local/<ep>/characters.json
@@ -70,6 +75,9 @@ Claude+MCP, 클라우드 이미지 API(`openai`/`gemini`), 로컬 이미지 모�
    `import --replace`로 이력을 보존합니다. 공통 결함은 `sequence_defects.json`과 재계획 기록으로
    한 검증 컷을 먼저 확인한 뒤 확장합니다.
    - 재생성한 컷은 구도와 밝은 지점(가로등·처마 등)이 달라지므로 이전 좌표를 그대로 복사하지 않습니다.
+   - 모델이 얇은 흰 여백+검은 패널 테두리를 그려 온 경우 원본 바이트는 덮어쓰지 않고 `layout.json`의
+     `source_crop: [cx, cy, cw, ch]`(비율 유지)로 안쪽 그림만 깔끔하게 자릅니다.
+   - 오버행 말풍선(`header_height > 0`)을 쓸 때는 `present_paper`를 페이지 여백과 같은 `#ffffff`로 맞추어 가로 띠 이음매를 없앱니다.
 
 ## Phase 3. 편집 식자(B/C 실측)와 의미 기반 배치
 

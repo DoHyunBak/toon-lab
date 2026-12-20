@@ -64,6 +64,62 @@ layout-planとbuild-layoutで韓国語の文字入れ・390pxモバイルQA・�
 
 [サンプルPNGを原寸で開く](docs/public/examples/webtoon-preview.png)
 
+## 6ジャンル・マルチモデル作例（AI感を抑えた手描き風設計）
+
+**Gペン・丸ペンの強弱線、マットな2トーン・セル塗り、控えめなインクの瞳、文字・ボケ・プラスチック光沢の排除** を既定で注入（`anti_ai_craft: true`）し、**Gemini（Nano Banana）** と **GPT / Codex（`image_generation`）** で各3ジャンルずつテキスト専用生成し、ローカルPython＋Pretendard文字入れと `390px` モバイル視覚QAを通過した3コマ作例です。
+
+詳細は[AI感を抑える作画ガイド](docs/public/ANTI_AI_ART_DIRECTION.md)と[作例・生成元の案内](docs/public/examples/README.md)を参照してください。
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>日常・癒やし</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-slice-of-life.png"><img src="docs/public/examples/genre-slice-of-life.png" alt="深夜のコインランドリーを舞台にした日常3コマ作例" width="260"></a><br>
+      <a href="docs/public/examples/genre-slice-of-life.png">原寸PNG</a> · <a href="docs/public/examples/genres/slice-of-life.json">スターターJSON</a><br>
+      <code>--genre slice-of-life</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>ロマンス</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-romance.png"><img src="docs/public/examples/genre-romance.png" alt="夕暮れのバス停でイヤホンを差し出すロマンス3コマ作例" width="260"></a><br>
+      <a href="docs/public/examples/genre-romance.png">原寸PNG</a> · <a href="docs/public/examples/genres/romance.json">スターターJSON</a><br>
+      <code>--genre romance</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>SF・サイバーパンク</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-sf-cyberpunk.png"><img src="docs/public/examples/genre-sf-cyberpunk.png" alt="軌道駅から地球を眺めるミニマルSF3コマ作例" width="260"></a><br>
+      <a href="docs/public/examples/genre-sf-cyberpunk.png">原寸PNG</a> · <a href="docs/public/examples/genres/sf-cyberpunk.json">スターターJSON</a><br>
+      <code>--genre sf-cyberpunk</code>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <strong>アクション・ファンタジー</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-action-fantasy.png"><img src="docs/public/examples/genre-action-fantasy.png" alt="屋上で紫の亀裂を斬るアクション3コマ作例" width="260"></a><br>
+      <a href="docs/public/examples/genre-action-fantasy.png">原寸PNG</a> · <a href="docs/public/examples/genres/action-fantasy.json">スターターJSON</a><br>
+      <code>--genre action-fantasy</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>ミステリー・スリラー</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-mystery-thriller.png"><img src="docs/public/examples/genre-mystery-thriller.png" alt="薄暗い廊下とひび割れた腕時計を描くミステリー3コマ作例" width="260"></a><br>
+      <a href="docs/public/examples/genre-mystery-thriller.png">原寸PNG</a> · <a href="docs/public/examples/genres/mystery-thriller.json">スターターJSON</a><br>
+      <code>--genre mystery-thriller</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>コメディ</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-comedy.png"><img src="docs/public/examples/genre-comedy.png" alt="サラダとチキンのギャップを描くコメディ3コマ作例" width="260"></a><br>
+      <a href="docs/public/examples/genre-comedy.png">原寸PNG</a> · <a href="docs/public/examples/genres/comedy.json">スターターJSON</a><br>
+      <code>--genre comedy</code>
+    </td>
+  </tr>
+</table>
+
+```sh
+python -m src genres
+python -m src init workspace/local/my-episode --genre action-fantasy
+```
+
+`docs/public/examples/` 配下のすべてのショーケースPNGは実演用抜粋であり、ソフトウェアのMITライセンスには含まれません。`genres/*.json` スターターキットはMITライセンスの対象です。
+
 ## オフラインデモを実行する
 
 Windows PowerShellでは、取得したフォルダーから実行します。
@@ -131,7 +187,7 @@ Pythonやフォントの準備状況は、仮想環境のPythonで `-m src docto
 
 ## 公開範囲
 
-公開版には制作コード、文書、テスト、汎用JSON例と上記の抜粋画像1枚が含まれます。ソフトウェアのMITライセンスは抜粋画像には適用されません。作業原稿、他の原画、制作記録、モデルの重み、フォント本体、認証情報は利用者のローカル作業領域で管理してください。管理者が制御するローカル環境で使用し、ローカルのファイル処理機能をインターネットへ直接公開しないでください。
+公開版には制作コード、文書、テスト、汎用JSON例（6ジャンルのスターターキットを含む）と上記の抜粋画像が含まれます。ソフトウェアのMITライセンスはショーケースPNG（`webtoon-preview.png`・`genre-*.png`）には適用されません。作業原稿、他の原画、制作記録、モデルの重み、フォント本体、認証情報は利用者のローカル作業領域で管理してください。管理者が制御するローカル環境で使用し、ローカルのファイル処理機能をインターネットへ直接公開しないでください。
 
 - [ソース公開手順](docs/public/RELEASING.md)
 - [セキュリティ方針・脆弱性の報告](SECURITY.md)（GitHub Secret Scanning と Push Protection の有効化を推奨）

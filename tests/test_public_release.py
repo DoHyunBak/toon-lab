@@ -58,12 +58,14 @@ class PublicReleaseTests(unittest.TestCase):
         write(self.root / "public-release.json", json.dumps(value))
 
     def test_only_reviewed_showcase_path_and_bytes_are_allowed(self):
-        path = release.SHOWCASE_PNG
-        data = (Path(__file__).resolve().parents[1] / path).read_bytes()
-        self.assertEqual(release._name(path), path)
-        release._scan(data, path, set())
-        with self.assertRaisesRegex(ValueError, "unreviewed-showcase-image"):
-            release._scan(data[:-1], path, set())
+        root = Path(__file__).resolve().parents[1]
+        for path in release.SHOWCASE_IMAGES:
+            with self.subTest(path=path):
+                data = (root / path).read_bytes()
+                self.assertEqual(release._name(path), path)
+                release._scan(data, path, set())
+                with self.assertRaisesRegex(ValueError, "unreviewed-showcase-image"):
+                    release._scan(data[:-1], path, set())
         with self.assertRaisesRegex(ValueError, "nontext-file"):
             release._name("docs/public/examples/another.png")
 

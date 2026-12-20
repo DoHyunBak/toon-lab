@@ -249,6 +249,10 @@ def prepare_job(episode_path, job_dir, characters_path=None, *, reference_ids=No
                 lines.append("Additional visual direction: " + cut["prompt"])
             lines.append("Camera: " + ", ".join(f"{key}={camera[key]}" for key in ("shot", "angle", "lens", "position")))
             lines.extend(f"Fixed character identity {identifier}: {characters[identifier]['description']}" for identifier in cut["characters"])
+            if episode.get("anti_ai_craft", True):
+                from .genre_presets import anti_ai_prompt_block
+
+                lines.append(anti_ai_prompt_block(episode.get("genre")))
             lines.extend(["Preserve the supplied scene, identities, wardrobe and camera. Do not invent story events.",
                           "No lettering, text, speech balloons, captions, signatures, logos or watermarks.",
                           "Korean dialogue will be added locally after rendering. Keep the planned balloon regions uncluttered."])

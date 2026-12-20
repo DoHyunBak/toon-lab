@@ -51,8 +51,10 @@ when redistributing the adapted modules.
 The source-only release does not bundle private manuscripts, story-specific
 production scripts, reference artwork, other generated artwork, research or audit
 records, credentials, vendor checkouts, fonts, model weights or a Python runtime.
-The README includes one toon_lab showcase excerpt, outside the software's MIT license.
-See [License scope](docs/public/LICENSE_SCOPE.md) for the boundary between the
+The README includes toon_lab showcase excerpts under `docs/public/examples/`
+(`webtoon-preview.png` and `genre-*.png`), all outside the software's MIT license.
+See [docs/public/examples/README.md](docs/public/examples/README.md) and
+[License scope](docs/public/LICENSE_SCOPE.md) for the boundary between the
 software and user-supplied materials or external services.
 
 ## Separately installed dependencies and services

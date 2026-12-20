@@ -26,9 +26,12 @@ layout-plan과 build-layout으로 한글 식자·모바일 390px QA·수정 반�
 2. `python -m src doctor`, `python -m src providers`로 연결된 이미지 도구(또는 API/로컬/직접 작화)와
    Python·Pillow·Pretendard를 확인한다. 실제 생성이 불가능하면 제약을 알리고 원고 정리나 `demo`를 진행한다.
 3. 기존 job이 있으면 `status`와 `next`, 입력·출력 해시와 검수 이력을 확인하고 유효한 완료 컷을 재사용한다.
-4. `init` → `hash-file` → `prepare` → `adopt-workflow` → `next`로 권한 근거와 텍스트 전용 프롬프트를 준비한다.
-5. **1컷 기준선**을 생성·검수해 의상·소품·조명 앵커를 잠근 뒤 나머지 컷을 순차 생성·`import`한다.
-   결함 컷은 `import --replace`로 교체하고 이력을 보존한다.
+4. `genres`(선택) → `init`(또는 `init --genre <slug>`) → `hash-file` → `prepare`(기본 `anti_ai_craft: true`
+   작화 기준 자동 주입, [작화 가이드](ANTI_AI_ART_DIRECTION.md)) → `adopt-workflow` → `next`로
+   권한 근거와 텍스트 전용 프롬프트를 준비한다.
+5. **1컷 기준선**을 생성·검수해 의상·소품·조명·좌우 비대칭(`viewer-left`/`viewer-right`) 앵커를 잠근 뒤
+   나머지 컷을 순차 생성·`import`한다. 손가락 개수·외곽 테두리(`source_crop`)·결함 컷은 `import --replace`로
+   교체하고 이력을 보존한다. 6개 장르 스타터 예시는 [쇼케이스 목록](examples/README.md)에 있다.
 6. `layout-plan --output` → 실제 원화 관찰 좌표·보호 영역·꼬리·의미 역할 기입 → `layout-plan --update` →
    `build-layout`으로 조립하고, `viewport_qa/viewport_*.png`(390px)와 `slice_*.png`를 검수·수정 반복한 뒤
    `review --report`와 `package`를 실행한다.

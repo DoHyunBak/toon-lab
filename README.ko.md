@@ -65,6 +65,62 @@ layout-plan과 build-layout으로 한글 식자·모바일 390px QA·수정 반�
 
 [예시 PNG 원본 크기로 보기](docs/public/examples/webtoon-preview.png)
 
+## 6개 장르 멀티모델 쇼케이스 (AI 티 줄이는 수작업 작화)
+
+**G펜·마루펜 강약선, 매트 2톤 플랫 셀 채색, 담백한 잉크 눈동자, 글자·보케·광택 배제** 원칙을 기본 주입(`anti_ai_craft: true`)해 **Gemini(Nano Banana)** 와 **GPT/Codex(`image_generation`)** 로 3개씩 생성하고, 로컬 Python + Pretendard 식자·`390px` 모바일 시각 QA를 마친 6개 장르 3컷 예시입니다.
+
+자세한 원칙은 [AI 티 줄이는 작화 가이드](docs/public/ANTI_AI_ART_DIRECTION.md), 생성 이력과 무결성 기준은 [예시 목록 안내](docs/public/examples/README.md)에 있습니다.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>일상·힐링</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-slice-of-life.png"><img src="docs/public/examples/genre-slice-of-life.png" alt="늦은 밤 동네 세탁방을 배경으로 한 일상·힐링 3컷 웹툰 발췌" width="260"></a><br>
+      <a href="docs/public/examples/genre-slice-of-life.png">원본 PNG</a> · <a href="docs/public/examples/genres/slice-of-life.json">스타터 JSON</a><br>
+      <code>--genre slice-of-life</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>로맨스</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-romance.png"><img src="docs/public/examples/genre-romance.png" alt="노을 진 버스 정류장에서 이어폰을 건네는 로맨스 3컷 웹툰 발췌" width="260"></a><br>
+      <a href="docs/public/examples/genre-romance.png">원본 PNG</a> · <a href="docs/public/examples/genres/romance.json">스타터 JSON</a><br>
+      <code>--genre romance</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>SF·사이버펑크</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-sf-cyberpunk.png"><img src="docs/public/examples/genre-sf-cyberpunk.png" alt="궤도역 창밖 지구를 바라보는 미니멀 SF 3컷 웹툰 발췌" width="260"></a><br>
+      <a href="docs/public/examples/genre-sf-cyberpunk.png">원본 PNG</a> · <a href="docs/public/examples/genres/sf-cyberpunk.json">스타터 JSON</a><br>
+      <code>--genre sf-cyberpunk</code>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <strong>액션·판타지</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-action-fantasy.png"><img src="docs/public/examples/genre-action-fantasy.png" alt="옥상에서 보라빛 균열을 베는 액션·판타지 3컷 웹툰 발췌" width="260"></a><br>
+      <a href="docs/public/examples/genre-action-fantasy.png">원본 PNG</a> · <a href="docs/public/examples/genres/action-fantasy.json">스타터 JSON</a><br>
+      <code>--genre action-fantasy</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>미스터리·스릴러</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-mystery-thriller.png"><img src="docs/public/examples/genre-mystery-thriller.png" alt="어두운 복도와 금 간 손목시계를 담은 미스터리·스릴러 3컷 웹툰 발췌" width="260"></a><br>
+      <a href="docs/public/examples/genre-mystery-thriller.png">원본 PNG</a> · <a href="docs/public/examples/genres/mystery-thriller.json">스타터 JSON</a><br>
+      <code>--genre mystery-thriller</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>개그·코미디</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-comedy.png"><img src="docs/public/examples/genre-comedy.png" alt="샐러드 그릇과 치킨 상자 반전을 담은 개그·코미디 3컷 웹툰 발췌" width="260"></a><br>
+      <a href="docs/public/examples/genre-comedy.png">원본 PNG</a> · <a href="docs/public/examples/genres/comedy.json">스타터 JSON</a><br>
+      <code>--genre comedy</code>
+    </td>
+  </tr>
+</table>
+
+```sh
+python -m src genres
+python -m src init workspace/local/my-episode --genre action-fantasy
+```
+
+`docs/public/examples/` 아래 모든 쇼케이스 PNG는 시연 발췌본으로 소프트웨어 MIT 라이선스 적용 대상이 아니며, `genres/*.json` 스타터 키트는 MIT 라이선스를 따릅니다.
+
 ## 명령줄에서 오프라인 데모 실행
 
 Windows PowerShell에서는 클론한 폴더에서 실행합니다.
@@ -132,7 +188,7 @@ Python이나 폰트가 인식되지 않으면 가상 환경의 Python으로 `-m 
 
 ## 공개 범위
 
-공개본에는 제작 코드, 문서, 테스트, 범용 JSON 예제와 위 발췌 이미지 한 장이 들어갑니다. 소프트웨어의 MIT 라이선스는 발췌 이미지에 적용되지 않습니다. 작업 원고, 다른 컷 이미지, 제작 기록, 모델 가중치, 폰트 파일, 인증정보는 각자의 로컬 작업 공간에서 관리합니다. 이 도구는 운영자가 관리하는 로컬 환경에서 사용하세요. 로컬 파일 처리 기능을 인터넷에 직접 노출하면 외부 사용자가 접근할 수 있습니다.
+공개본에는 제작 코드, 문서, 테스트, 범용 JSON 예제(6개 장르 스타터 키트 포함)와 위 시연 발췌 이미지들이 들어갑니다. 소프트웨어의 MIT 라이선스는 쇼케이스 PNG(`webtoon-preview.png`, `genre-*.png`)에 적용되지 않습니다. 작업 원고, 다른 컷 이미지, 제작 기록, 모델 가중치, 폰트 파일, 인증정보는 각자의 로컬 작업 공간에서 관리합니다. 이 도구는 운영자가 관리하는 로컬 환경에서 사용하세요. 로컬 파일 처리 기능을 인터넷에 직접 노출하면 외부 사용자가 접근할 수 있습니다.
 
 - [소스 공개 절차](docs/public/RELEASING.md)
 - [보안 정책과 취약점 제보](SECURITY.md) (GitHub Secret Scanning 및 Push Protection 활성화 권장)

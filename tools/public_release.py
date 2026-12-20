@@ -30,7 +30,16 @@ PRIVATE_FILES = {"agents.md", "claude.md", "skills-lock.json",
                  "tests/test_discovery_handoff.py"}
 PUBLIC_FIXTURES = {"workspace/01_scripts/example.json"}
 SHOWCASE_PNG = "docs/public/examples/webtoon-preview.png"
-SHOWCASE_SHA256 = "87914023d3b63fd0ac55101ddb3501c9cc559de2de1a1c462ee4600a054d58ae"
+SHOWCASE_IMAGES: dict[str, str] = {
+    "docs/public/examples/webtoon-preview.png": "87914023d3b63fd0ac55101ddb3501c9cc559de2de1a1c462ee4600a054d58ae",
+    "docs/public/examples/genre-slice-of-life.png": "345fd155f4d3441db8208d4f242462c62a6f8d6ea41d0cca869a5c57c547a16b",
+    "docs/public/examples/genre-romance.png": "f47482e9b87f12183d2ebdc73ae742f9226b5945d0d06a2b78a31ef657767084",
+    "docs/public/examples/genre-sf-cyberpunk.png": "ebd3636c89062eeabc38f2ed1b1d02110d7fbd73afeeae23e1fc86beb1ba1478",
+    "docs/public/examples/genre-action-fantasy.png": "b1274a3dceb602ebb680596d6d382da273b154a805a049777c7d5d228dbeeede",
+    "docs/public/examples/genre-mystery-thriller.png": "5170aaa7681fdad07fa3f2507db12c46e1025b3a3cc8dc81d34839309ba930e3",
+    "docs/public/examples/genre-comedy.png": "9238cdafe1823ce2d1c6df7b6246bceadddc794da6f6c9067bcae7ff185a7f6a",
+}
+SHOWCASE_SHA256 = SHOWCASE_IMAGES[SHOWCASE_PNG]
 TEXT_SUFFIXES = {".py", ".ps1", ".md", ".txt", ".json", ".yml", ".yaml", ".toml", ".ini", ".cfg"}
 TEXT_NAMES = {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", ".env.example"}
 PUBLIC_ROOTS = {"src", "tests", "tools", "docs", ".github"}
@@ -111,7 +120,7 @@ def _name(value, *, reserved=False, public_agent_guide=False):
     if (len(parts) == 1 and lower not in PUBLIC_ROOT_FILES and lower not in RESERVED
             or len(parts) > 1 and parts[0].casefold() not in PUBLIC_ROOTS and value not in PUBLIC_FIXTURES):
         _fail("unreviewed-namespace", value)
-    if Path(value).suffix.lower() not in TEXT_SUFFIXES and value not in TEXT_NAMES and value != SHOWCASE_PNG:
+    if Path(value).suffix.lower() not in TEXT_SUFFIXES and value not in TEXT_NAMES and value not in SHOWCASE_IMAGES:
         _fail("nontext-file", value)
     return value
 
@@ -195,8 +204,8 @@ def _known_secrets(root):
 def _scan(data, relative, secrets):
     if len(data) > MAX_FILE_BYTES:
         _fail("file-too-large", relative)
-    if relative == SHOWCASE_PNG:
-        if hashlib.sha256(data).hexdigest() != SHOWCASE_SHA256:
+    if relative in SHOWCASE_IMAGES:
+        if hashlib.sha256(data).hexdigest() != SHOWCASE_IMAGES[relative]:
             _fail("unreviewed-showcase-image", relative)
         return
     try:

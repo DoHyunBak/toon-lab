@@ -20,8 +20,15 @@ Gemini(Nano Banana 등), GPT/Codex `imagegen`, Claude+MCP, 클라우드 이미�
   정해 `init`으로 생성한다([작가 공정](AUTHORING_WORKFLOW.md) 참고). 실제 원고는 사건·순서·대사를 유지한다.
 
 ```sh
+python -m src genres
+python -m src init workspace/local/first-comic --genre slice-of-life
+# 또는 직접 제목·컷 수·캐릭터 지정
 python -m src init workspace/local/first-comic --title "비 오는 오후" --cuts 4 --character "mina=짧은 검정 단발, 초록 재킷"
 ```
+
+`prepare`는 기본값(`anti_ai_craft: true`)으로 [AI 티 줄이는 수작업 작화 기준](ANTI_AI_ART_DIRECTION.md)과
+장르 스타일 블록을 모든 컷 프롬프트에 자동 주입한다(해제가 필요할 때만 `episode.json`에 `"anti_ai_craft": false`).
+실제 Gemini/GPT 생성 예시 6종과 스타터 JSON은 [6개 장르 쇼케이스](examples/README.md)에 있다.
 
 샘플 1컷으로 먼저 시험할 때는 `workspace/local/first-comic/episode.json`에 다음 범용 예제를 넣을 수 있다.
 
@@ -81,7 +88,9 @@ python -X utf8 -m src next workspace/local/first-comic/job
   클라우드 API나 로컬 서버/CLI를 쓸 때는 [이미지 백엔드 안내](IMAGE_PROVIDERS.md)의 `generate` 명령을 사용한다.
 - **1컷 기준선(Benchmark) 먼저 검수:** 첫 컷에서 글자·말풍선·테두리가 생기지 않았는지, 손·소품·여백이
   깨끗한지 직접 본다. 통과한 컷에서 구체화된 의상·소품·조명 세부 특징을 나머지 컷 프롬프트에 고정 문구로
-  반복하면 `text_only`에서도 연속성이 크게 올라간다.
+  반복하면 `text_only`에서도 연속성이 크게 올라간다. 좌우 비대칭 요소(한쪽 팔 스트라이프·주머니·가르마 등)는
+  캐릭터 기준뿐 아니라 **화면 기준(`viewer-left` / `viewer-right`)** 으로 잠그고, 외곽 흰/검은 프레임이
+  생기면 원본 바이트를 덮어쓰지 않고 `layout.json`의 `source_crop`으로 안쪽만 잘라낸다([작화 가이드](ANTI_AI_ART_DIRECTION.md)).
 - **순차 생성 권장:** 호스팅 이미지 도구는 다수 병렬 호출 시 `503` 용량 오류가 나기 쉽다. 1컷씩(또는 소규모 배치)
   생성하고, 도구 출력이 `.jpg`나 고정 비율 프리셋(`1:1`, `3:4`, `2:3`)이어도 그대로 `import`하면 된다.
   실제 전달한 프롬프트와 도구·모델명(미공개 시 미공개로 기재)을 보존한다.

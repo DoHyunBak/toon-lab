@@ -10,13 +10,20 @@ Pretendard Medium(500), 명시적 강조는 Bold(700)이며 업계 통계가 아
 Claude+MCP, 외부 이미지 API(`openai`, `gemini`), 로컬 이미지 모델(`local-*`), 직접 작화(`manual`)
 중 현재 환경에서 사용 가능한 경로를 사용한다. 현재 사용자가 지정한 작업 범위와 실제 실행 환경을 우선한다.
 
+기본 프롬프트 준비(`prepare`)는 **AI 티를 줄이는 수작업 웹툰 작화 기준**(`anti_ai_craft: true` 기본값,
+`src/genre_presets.py`)을 자동 주입한다. 6개 장르 스타터(`slice-of-life`, `romance`, `action-fantasy`,
+`mystery-thriller`, `sf-cyberpunk`, `comedy`)는 `python -m src genres`로 확인하고
+`python -m src init workspace/local/<ep> --genre <slug>`로 바로 시작할 수 있다.
+상세 원칙과 실전 교훈은 [AI 티 줄이는 작화 가이드](docs/public/ANTI_AI_ART_DIRECTION.md)와
+[6개 장르 쇼케이스](docs/public/examples/README.md)를 따른다.
+
 ## 웹툰 제작 요청
 
 “웹툰 만들어줘”, “샘플 웹툰 한 컷”, “이 아이디어로 4컷 웹툰”, “이 원고를 웹툰으로”처럼
 제작을 요청하면 [에이전트 이미지 제작 절차](docs/public/AGENT_IMAGE_WORKFLOW.md)와
 `docs/public/skills/toon-production/SKILL.md`를 먼저 따른다.
 `python -m src doctor`와 `python -m src providers`로 로컬 조립 환경과 이미지 도구 경로를 확인하고,
-`init` → `hash-file` → `prepare` → `adopt-workflow` → `next` → `import` →
+`genres`(선택) → `init`(또는 `init --genre <slug>`) → `hash-file` → `prepare` → `adopt-workflow` → `next` → `import` →
 `layout-plan` / `measure-balloon` → `build-layout`(빠른 확인은 `build`) →
 390px 모바일 시각 QA 반복 → `review` → `package` → `compress` 순서로 진행한다.
 스킬 등록은 필수가 아니다. 일반 제작 요청에 별도 계정 또는 추가 API 키를 요구하지 않는다.

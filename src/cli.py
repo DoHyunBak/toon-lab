@@ -69,14 +69,22 @@ def _parse_character_specs(specs: list[str]) -> dict[str, dict[str, object]]:
 def init_workspace(
     output_dir: str | Path,
     *,
-    title: str = "새 에피소드",
-    cuts: int = 4,
+    title: str | None = None,
+    cuts: int | None = None,
     characters: dict[str, dict[str, object]] | None = None,
+    genre: str | None = None,
 ) -> dict[str, object]:
     """Create a fresh starter episode directory without overwriting existing files."""
-    if not isinstance(title, str) or not title.strip():
+    preset = None
+    if genre is not None:
+        from .genre_presets import get_genre
+
+        preset = get_genre(genre)
+    resolved_title = title if title is not None else (str(preset["episode"]["title"]) if preset else "새 에피소드")
+    resolved_cuts = cuts if cuts is not None else (len(preset["episode"]["cuts"]) if preset else 4)
+    if not isinstance(resolved_title, str) or not resolved_title.strip():
         raise ValueError("title must be a nonempty string")
-    if isinstance(cuts, bool) or not isinstance(cuts, int) or not 1 <= cuts <= 100:
+    if isinstance(resolved_cuts, bool) or not isinstance(resolved_cuts, int) or not 1 <= resolved_cuts <= 100:
         raise ValueError("cuts must be an integer between 1 and 100")
 
     target = Path(output_dir)
@@ -87,30 +95,40 @@ def init_workspace(
     if target.exists() and (not target.is_dir() or any(target.iterdir())):
         raise FileExistsError(f"Target directory must be new or empty: {target}")
 
-    character_map = characters or {}
-    character_ids = list(character_map)
-    episode = {
-        "title": title.strip(),
-        "generation_input_mode": "text_only",
-        "cuts": [
-            {
-                "id": f"cut_{index:03d}",
-                "description": f"장면 {index}의 행동, 배경, 인물 시선을 여기에 작성하세요.",
-                "prompt": "선명한 웹툰 선화와 자연스러운 채색. 글자·말풍선 없이 상단 대사 여백을 확보한다.",
-                "camera": {"shot": "MS", "angle": "eye-level", "lens": "50mm", "position": "front"},
-                "characters": character_ids if index == 1 else [],
-                "dialogue": [
-                    {
-                        "speaker": character_ids[0] if character_ids else "",
-                        "text": f"{index}번째 컷 대사를 입력하세요.",
-                        "type": "normal",
-                        "position": "top-left",
-                    }
-                ],
-            }
-            for index in range(1, cuts + 1)
-        ],
-    }
+    if preset is not None and cuts is None:
+        character_map = dict(preset["characters"])
+        if characters:
+            character_map.update(characters)
+        episode = dict(preset["episode"])
+        episode["title"] = resolved_title.strip()
+    else:
+        character_map = characters or (dict(preset["characters"]) if preset else {})
+        character_ids = list(character_map)
+        episode = {
+            "title": resolved_title.strip(),
+            "anti_ai_craft": True,
+            "generation_input_mode": "text_only",
+            "cuts": [
+                {
+                    "id": f"cut_{index:03d}",
+                    "description": f"장면 {index}의 행동, 배경, 인물 시선을 여기에 작성하세요.",
+                    "prompt": "수작업 펜선과 매트 2톤 셀 채색. 글자·말풍선·보케 남발 없이 상단 대사 여백을 확보한다.",
+                    "camera": {"shot": "MS", "angle": "eye-level", "lens": "50mm", "position": "front"},
+                    "characters": character_ids if index == 1 else [],
+                    "dialogue": [
+                        {
+                            "speaker": character_ids[0] if character_ids else "",
+                            "text": f"{index}번째 컷 대사를 입력하세요.",
+                            "type": "normal",
+                            "position": "top-left",
+                        }
+                    ],
+                }
+                for index in range(1, resolved_cuts + 1)
+            ],
+        }
+        if preset is not None:
+            episode["genre"] = preset["slug"]
 
     target.mkdir(parents=True, exist_ok=True)
     created: list[str] = []
@@ -148,7 +166,7 @@ def init_workspace(
         "rights_basis": "<MANUSCRIPT_AND_INPUT_RIGHTS>",
         "license_conditions": "<ACTUAL_TOOL_AND_FONT_CONDITIONS>",
         "permitted_external_processing": "<ACTUAL_TOOL_AND_ALLOWED_TEXT_SCOPE>",
-        "review_scope": f"{title.strip()} ({cuts} cuts, local draft)",
+        "review_scope": f"{resolved_title.strip()} ({len(episode['cuts'])} cuts, local draft)",
         "holds": ["Replace template placeholders and recalculate evidence sha256 after filling evidence.md"],
         "evidence": [{"path": str(evidence_path), "sha256": evidence_sha}],
     }
@@ -159,6 +177,8 @@ def init_workspace(
     char_arg = f' --characters "{characters_path}"' if characters_path else ""
     return {
         "status": "initialized",
+        "genre": preset["slug"] if preset else None,
+        "anti_ai_craft": bool(episode.get("anti_ai_craft", True)),
         "workspace": str(target),
         "created": created,
         "next_steps": [
@@ -176,22 +196,41 @@ def _run_init(argv: list[str]) -> int:
         description="Scaffold a fresh episode workspace with episode.json and workflow templates",
     )
     parser.add_argument("output_dir", type=Path, help="New directory under workspace/local/ (never overwritten)")
-    parser.add_argument("--title", default="새 에피소드", help="Episode title")
-    parser.add_argument("--cuts", type=int, default=4, help="Number of starter cuts (1..100)")
+    parser.add_argument("--genre", help="Optional starter genre preset (see `python -m src genres`)")
+    parser.add_argument("--title", default=None, help="Episode title override")
+    parser.add_argument("--cuts", type=int, default=None, help="Number of starter cuts (1..100)")
     parser.add_argument(
         "--character",
         action="append",
         default=[],
         metavar="ID=DESCRIPTION",
-        help="Add a fixed character description (repeatable)",
+        help="Add or override a fixed character description (repeatable)",
     )
     args = parser.parse_args(argv)
     try:
         characters = _parse_character_specs(args.character)
-        result = init_workspace(args.output_dir, title=args.title, cuts=args.cuts, characters=characters)
+        result = init_workspace(
+            args.output_dir,
+            title=args.title,
+            cuts=args.cuts,
+            characters=characters or None,
+            genre=args.genre,
+        )
     except (OSError, ValueError) as error:
         parser.exit(2, f"init failed: {error}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _run_genres(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="toon-lab genres",
+        description="List built-in anti-AI-look webtoon genre starter presets",
+    )
+    parser.parse_args(argv)
+    from .genre_presets import list_genres
+
+    print(json.dumps({"genres": list_genres()}, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -381,7 +420,8 @@ def _build_help_text() -> str:
         "  doctor             " + FACTORY_COMMANDS["doctor"],
         "  providers          Inspect configured cloud API and local image model backends",
         "  setup-fonts        " + TOOL_COMMANDS["setup-fonts"][1],
-        "  init               Scaffold a fresh episode workspace (episode.json, templates)",
+        "  init               Scaffold a fresh episode workspace (supports --genre)",
+        "  genres             List built-in anti-AI-look webtoon genre starter presets",
         "  hash-file          Print lowercase SHA-256 hex digest of a local file",
         "  demo               " + TOOL_COMMANDS["demo"][1],
         "  skills             " + TOOL_COMMANDS["skills"][1],
@@ -441,6 +481,8 @@ def main(argv: list[str] | None = None) -> int:
     command, rest = args[0], args[1:]
     if command == "init":
         return _run_init(rest)
+    if command == "genres":
+        return _run_genres(rest)
     if command == "providers":
         return _run_providers(rest)
     if command == "generate":

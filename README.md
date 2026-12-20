@@ -64,6 +64,62 @@ Simple line sketches were used to plan character positions and eyelines where ne
 
 [View the full-size example PNG](docs/public/examples/webtoon-preview.png)
 
+## 6-genre multi-model showcase (anti-AI hand-inked craft)
+
+Six original 3-cut starters showcase **hand-inked G-pen/Maru-pen linework, matte flat 2-tone cel shading, natural eyes, and zero glossy AI clichés**, generated text-only across both **Gemini (Nano Banana)** and **GPT / Codex (`image_generation`)**, then lettered and verified at `390px` mobile width with local Python and Pretendard.
+
+Read the [anti-AI art direction guide](docs/public/ANTI_AI_ART_DIRECTION.md) or browse [all showcase notes and provenance](docs/public/examples/README.md).
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>Slice of Life</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-slice-of-life.png"><img src="docs/public/examples/genre-slice-of-life.png" alt="Slice of life 3-cut webtoon excerpt set in a quiet late-night laundromat" width="260"></a><br>
+      <a href="docs/public/examples/genre-slice-of-life.png">Full PNG</a> · <a href="docs/public/examples/genres/slice-of-life.json">Starter JSON</a><br>
+      <code>--genre slice-of-life</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>Romance</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-romance.png"><img src="docs/public/examples/genre-romance.png" alt="Romance 3-cut webtoon excerpt sharing a wired earphone at a dusk bus stop" width="260"></a><br>
+      <a href="docs/public/examples/genre-romance.png">Full PNG</a> · <a href="docs/public/examples/genres/romance.json">Starter JSON</a><br>
+      <code>--genre romance</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>Sci-Fi / Cyberpunk</strong><br><sub>Gemini / Nano Banana</sub><br>
+      <a href="docs/public/examples/genre-sf-cyberpunk.png"><img src="docs/public/examples/genre-sf-cyberpunk.png" alt="Minimalist sci-fi 3-cut webtoon excerpt on an orbital station overlooking Earth" width="260"></a><br>
+      <a href="docs/public/examples/genre-sf-cyberpunk.png">Full PNG</a> · <a href="docs/public/examples/genres/sf-cyberpunk.json">Starter JSON</a><br>
+      <code>--genre sf-cyberpunk</code>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <strong>Action / Fantasy</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-action-fantasy.png"><img src="docs/public/examples/genre-action-fantasy.png" alt="Action fantasy 3-cut webtoon excerpt slicing a violet sky rift on a Seoul rooftop" width="260"></a><br>
+      <a href="docs/public/examples/genre-action-fantasy.png">Full PNG</a> · <a href="docs/public/examples/genres/action-fantasy.json">Starter JSON</a><br>
+      <code>--genre action-fantasy</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>Mystery / Thriller</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-mystery-thriller.png"><img src="docs/public/examples/genre-mystery-thriller.png" alt="Mystery thriller 3-cut webtoon excerpt with a dim corridor and cracked wristwatch" width="260"></a><br>
+      <a href="docs/public/examples/genre-mystery-thriller.png">Full PNG</a> · <a href="docs/public/examples/genres/mystery-thriller.json">Starter JSON</a><br>
+      <code>--genre mystery-thriller</code>
+    </td>
+    <td align="center" width="33%">
+      <strong>Comedy</strong><br><sub>GPT / Codex imagegen</sub><br>
+      <a href="docs/public/examples/genre-comedy.png"><img src="docs/public/examples/genre-comedy.png" alt="Comedy 3-cut webtoon excerpt contrasting a tiny salad bowl with fried chicken" width="260"></a><br>
+      <a href="docs/public/examples/genre-comedy.png">Full PNG</a> · <a href="docs/public/examples/genres/comedy.json">Starter JSON</a><br>
+      <code>--genre comedy</code>
+    </td>
+  </tr>
+</table>
+
+```sh
+python -m src genres
+python -m src init workspace/local/my-episode --genre action-fantasy
+```
+
+All showcase PNGs under `docs/public/examples/` are demonstration excerpts and are excluded from the software MIT license; the JSON starter kits are covered by MIT.
+
 ## Run the offline demo
 
 From the cloned folder, on Windows PowerShell:
@@ -131,7 +187,7 @@ Research into other production repositories and writing/editing materials is doc
 
 ## Release scope
 
-The public release contains production code, documentation, tests, generic JSON examples, and the single showcase excerpt above. The software's MIT license does not cover that excerpt image. Manuscripts, other panel artwork, production records, model weights, font binaries, and credentials stay in the user's local workspace. Use the tool in an operator-controlled local environment; exposing local file-processing functions to the internet can allow outside access.
+The public release contains production code, documentation, tests, generic JSON examples (including six genre starter kits), and the showcase excerpts above. The software's MIT license does not cover any showcase PNG image (`webtoon-preview.png` or `genre-*.png`). Manuscripts, other panel artwork, production records, model weights, font binaries, and credentials stay in the user's local workspace. Use the tool in an operator-controlled local environment; exposing local file-processing functions to the internet can allow outside access.
 
 - [Source release procedure](docs/public/RELEASING.md)
 - [Security policy and vulnerability reporting](SECURITY.md) (recommended: enable GitHub Secret Scanning and Push Protection)

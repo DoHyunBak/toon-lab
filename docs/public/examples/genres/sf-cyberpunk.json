@@ -1,0 +1,136 @@
+{
+  "genre": "sf-cyberpunk",
+  "name_ko": "SF·사이버펑크",
+  "name_en": "Sci-Fi / Cyberpunk",
+  "summary_ko": "정밀 제도선·미니멀 매트 강철·절제된 시안/오렌지 포인트로 AI 네온 난립을 배제한 3컷 스타터",
+  "summary_en": "Architectural drafting linework, matte steel tones, and restrained cyan/orange accents.",
+  "anti_ai_craft": true,
+  "style_guide": {
+    "baseline": "Anti-AI hand-drawn webtoon craft rules (mandatory):\n- Hand-inked Korean webtoon G-pen and Maru-pen linework with intentional line-weight variation (crisp darker outer contours, delicate hair/fabric lines, natural ink taper).\n- Flat 2-tone cel shading with crisp hard-edge shadow shapes and a matte paper-and-ink finish. NO glossy plastic skin, NO mushy airbrushed gradients, NO 3D-render doll glaze.\n- Natural, slightly asymmetric human proportions and candid mid-motion expressions with clean simple ink eyes (single crisp highlight dot; NO kaleidoscopic jeweled anime-doll irises).\n- Clean architectural perspective line hierarchy with flat color fills and simplified distant silhouettes. NO gibberish signboards, NO unreadable street posters, NO messy photo-bokeh spam, NO gratuitous floating sparkles or lens flares.\n- Strictly NO AI-drawn text, letters, numbers, speech bubbles, captions, sound effects, comic panel borders, watermarks, or signatures.",
+    "genre_style": "Sleek minimalist Korean sci-fi webtoon drawn with crisp architectural technical-pen linework, matte flat 2-tone cel shading, restrained slate-charcoal and brushed titanium-grey palette punctuated ONLY by tiny crisp burnt-orange and cyan indicator accents. Clean geometric industrial paneling. STRICTLY NO rainbow neon clutter, NO floating hologram gibberish, NO glowing circuit spaghetti, NO text or HUD numbers."
+  },
+  "layout_profile": {
+    "canvas_width": 800,
+    "width_ratios": {
+      "card": 1,
+      "establish": 1,
+      "wide": 1,
+      "action": 0.95,
+      "reaction": 0.86,
+      "emotion": 0.86,
+      "insert": 0.78,
+      "impact": 0.82,
+      "relationship": 0.96,
+      "reveal": 1
+    },
+    "gap_viewport_ratios": {
+      "continuous": 0.036,
+      "beat": 0.07,
+      "scene_change": 0.18,
+      "memory_enter": 0.18,
+      "memory_exit": 0.18,
+      "ending": 0.1
+    },
+    "present_paper": "#f5f7f9",
+    "ending_edge_ratio": 0.09
+  },
+  "sfx_style": {
+    "font_size": 40,
+    "angle": -6,
+    "ink": "#b8f4ff",
+    "halo_ink": "#15202b",
+    "halo": 3.2
+  },
+  "characters": {
+    "nova": {
+      "description": "mid-20s Korean female orbital courier with sharp chin-length silver-grey bob hair, cool simple dark ink eyes, matte charcoal-slate utility jacket featuring ONE clean burnt-orange stripe across the left shoulder seam, plain dark turtleneck underneath, matte black fingerless gloves, dark tactical trousers, matte grey boots",
+      "reference_images": []
+    }
+  },
+  "episode": {
+    "title": "궤도역 7번 플랫폼",
+    "genre": "sf-cyberpunk",
+    "anti_ai_craft": true,
+    "generation_input_mode": "text_only",
+    "cuts": [
+      {
+        "id": "cut_001",
+        "description": "거대한 기하학적 통유리 창 너머 푸른 지구 곡선이 보이는 미니멀한 궤도역 승강장. 노바가 혼자 조용히 창밖을 바라본다. 상단 왼쪽은 차분한 어두운 천장/우주 여백으로 비워 둔다.",
+        "prompt": "Minimalist matte-steel orbital transit station platform with crisp architectural drafting lines and tall geometric glass windows framing a clean curved blue Earth horizon in flat deep-space navy (ZERO signs, ZERO hologram text, ZERO station numbers, ZERO neon spam). Nova stands alone on the lower-right looking calmly out the window in three-quarter back view. Leave upper-left deep space sky calm for lettering.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "LS",
+          "angle": "eye-level",
+          "lens": "28mm",
+          "position": "three-quarter back"
+        },
+        "characters": [
+          "nova"
+        ],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "고도 사백 킬로미터,\n오늘의 마지막 환승.",
+            "type": "narration",
+            "position": "top-left"
+          }
+        ]
+      },
+      {
+        "id": "cut_002",
+        "description": "검은 반장갑을 낀 노바의 손이 브러시드 티타늄 데이터 카트리지를 어두운 콘솔 슬롯에 정확히 끼우는 클로즈업 삽입 컷. 작은 시안 LED 하나만 깔끔하게 켜진다. 상단 오른쪽은 효과음 공간으로 비워 둔다.",
+        "prompt": "Crisp mechanical close-up insert: Nova's matte-black fingerless-gloved hand (clean 5-finger anatomy, burnt-orange cuff seam) firmly clicking a sleek unadorned brushed-titanium rectangular data cartridge into a clean dark-matte console slot. Exactly ONE tiny crisp cyan LED bar lights up cleanly beside the slot (no screen text, no icons, no glowing fog). Keep the upper-right dark console wall uncluttered for a Korean SFX.",
+        "render_size": [
+          1024,
+          1024
+        ],
+        "camera": {
+          "shot": "CU",
+          "angle": "slight high angle",
+          "lens": "85mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "nova"
+        ],
+        "dialogue": [
+          {
+            "speaker": "",
+            "text": "철컥",
+            "type": "sfx",
+            "position": "top-right"
+          }
+        ]
+      },
+      {
+        "id": "cut_003",
+        "description": "유리벽 바깥으로 매끄러운 무광 흰색 자기부상 셔틀이 소리 없이 미끄러져 들어오는 로우앵글 원경 컷. 상단은 차분한 짙은 우주빛 여백, 하단은 평탄한 승강장 바닥으로 열어 둔다.",
+        "prompt": "Clean low-angle wide reveal along the orbital platform edge: a sleek unadorned matte-white geometric maglev shuttle glides silently beside the tall window frame against the crisp curved blue Earth rim and deep matte navy space (NO decals, NO serial numbers, NO lens flares). Nova stands calmly near the lower-left edge watching it arrive. Keep upper-right deep space calm for closing narration.",
+        "render_size": [
+          1024,
+          1280
+        ],
+        "camera": {
+          "shot": "LS",
+          "angle": "low-angle",
+          "lens": "28mm",
+          "position": "three-quarter"
+        },
+        "characters": [
+          "nova"
+        ],
+        "dialogue": [
+          {
+            "speaker": "nova",
+            "text": "늦지 않았네.\n출발하자.",
+            "type": "normal",
+            "position": "top-right"
+          }
+        ]
+      }
+    ]
+  }
+}
