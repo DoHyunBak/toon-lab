@@ -31,6 +31,10 @@ Do not put the credential itself in an issue, screenshot, reproduction or log.
 
 ## Reporting a vulnerability
 
+If you discover any potential security vulnerability, accidental secret
+exposure, or copyright/license concern in this repository, we would greatly
+appreciate it if you let us know.
+
 Use the repository's private vulnerability-reporting channel when the maintainer
 has enabled it, or a verified private maintainer contact. Do not post nonpublic
 manuscripts, credentials, personal data or private evidence in a public issue.

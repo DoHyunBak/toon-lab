@@ -164,6 +164,8 @@ The following sources informed the presentation of authorized scope, prohibited 
 
 ## Reporting problems and corrective action
 
-If you believe there is missing attribution, a license violation, copyright infringement, or another problem, please contact us through [this repository's GitHub Issues](https://github.com/DoHyunBak/toon-lab/issues). Identify the affected file or content, its original source, and the basis for the concern. For security vulnerabilities or reports containing nonpublic material, follow the [security reporting guidance](SECURITY.md).
+This repository is reviewed for copyright, license, and security compliance, but oversights are still possible. If you discover any potential copyright infringement, license violation, missing attribution, security vulnerability, or other concern, we would greatly appreciate it if you let us know.
+
+Please report general copyright, license, or attribution concerns through [this repository's GitHub Issues](https://github.com/DoHyunBak/toon-lab/issues) with the affected file or content, its original source, and the basis for the concern. For security vulnerabilities or reports containing nonpublic material, please follow the [security reporting guidance](SECURITY.md).
 
 **If a problem is confirmed, I will immediately stop public access to and distribution of the affected content and take necessary action, including correcting attribution, modifying, or removing content. If the issue cannot be resolved or continued maintenance of the repository is inappropriate, I will immediately retire and delete the repository.**
